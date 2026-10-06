@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssessmentState",
+  "type": "object",
+  "required": ["assessment_id", "target", "authorized_scope", "constraints", "status", "created_at"],
+  "properties": {
+    "assessment_id": {"type": "string"},
+    "target": {"type": "string"},
+    "authorized_scope": {"type": "array", "items": {"type": "string"}},
+    "out_of_scope": {"type": "array", "items": {"type": "string"}},
+    "mode": {"enum": ["live", "dry-run"]},
+    "constraints": {"type": "object"},
+    "status": {
+      "enum": ["initialized", "recon", "hunting", "validating", "reporting", "completed"]
+    },
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "credentials_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "agent": "target-intel",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "target-intel",
+      "category": "Understanding",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-01",
+      "impact_indicators": [
+        "Architecture section of target-intel.json names every tier the specialists must test"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Application architecture mapping",
+      "objectives": [
+        "Map frontend architecture, backend/API architecture, and how they communicate"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Identify SPA/MPA/server-render split, API base URLs, versioning, and data-flow direction from traffic + bundles"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Any web/API target is in scope"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "JS Intelligence",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-02",
+      "impact_indicators": [
+        "No bundle left in unknown state without a blocked reason"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "JavaScript inventory",
+      "objectives": [
+        "List every script source: main bundles, lazy chunks, dynamic imports, feature bundles, inline scripts, manifests"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Enumerate script URLs from pages + traffic; follow import() targets; record unanalyzed vs analyzed per bundle"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "A web app serves JavaScript"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "JS Intelligence",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-03",
+      "impact_indicators": [
+        "Endpoint/param/flag tables grow beyond the recon baseline"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Bundle and chunk analysis",
+      "objectives": [
+        "Extract endpoints, routes, params, flags, checks, and client security assumptions from code"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Grep bundles for fetch/axios/api/graphql/wss/router/role/permission/tenant/admin patterns; save excerpts with file+line"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "JS bundles/chunks are reachable"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "JS Intelligence",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-04",
+      "impact_indicators": [
+        "Full source reconstruction exposing internal logic when maps are public"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Source map recovery",
+      "objectives": [
+        "Reconstruct original source via .js.map and mine it for hidden logic"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Request <bundle>.map for each bundle; parse and list recovered routes/classes/endpoints"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "JS bundles are present"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "JS Intelligence",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-05",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Embedded config and API-client analysis",
+      "objectives": [
+        "Recover base URLs, client defaults, flag objects, token handling, validation assumptions"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "config",
+        "api-client"
+      ],
+      "tests": [
+        "Parse window.__* / __NEXT_DATA__ / client defaults; record each assumption for specialist verification"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Inline config, env blobs, or API-client modules exist"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": "Hardcoded/Leaked Secret"
+    },
+    {
+      "agent": "target-intel",
+      "category": "Surface Expansion",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-06",
+      "impact_indicators": [
+        "New attack surface handed to owners (never assumed complete)"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Hidden endpoint discovery",
+      "objectives": [
+        "Discover endpoints invisible to normal navigation and classify them with an owner agent"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Cross-check JS/maps/configs/errors/redirects/HTML/docs for unlisted paths; probe each candidate once to confirm liveness"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "JS, maps, configs, errors, redirects, docs, or agent findings hint at unseen routes"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Surface Expansion",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-07",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "GraphQL / WebSocket / SSE operation mapping",
+      "objectives": [
+        "Enumerate operations, namespaces, and event channels for the api/client-side agents"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "graphql",
+        "websocket",
+        "sse"
+      ],
+      "tests": [
+        "Extract queries/mutations/fragments/hashes and socket namespaces from bundles + traffic"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "GQL ops, ws://wss://, or event-stream references appear"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": "GraphQL Flaw"
+    },
+    {
+      "agent": "target-intel",
+      "category": "Understanding",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-08",
+      "impact_indicators": [
+        "auth/authz agents receive a concrete boundary list, not guesses"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Auth/authz model extraction",
+      "objectives": [
+        "Map mechanisms, roles, permissions, tenant markers, and client-side gates"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Record auth flows, role/permission checks, tenant/org scoping, and every client-only gate flagged for server verification"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Login, roles, permissions, tenants, orgs, or workspaces appear"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Flow Mapping",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-09",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Application flow mapping",
+      "objectives": [
+        "Map entry, preconditions, requests, roles, objects, transitions, controls, trust boundaries, abuse cases per flow"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "flows",
+        "state-machine"
+      ],
+      "tests": [
+        "Walk each important flow in traffic/browser; record step sequences and client-vs-server controls"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Stateful flows exist (login, billing, invites, uploads, admin, integrations...)"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "target-intel",
+      "category": "Understanding",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-10",
+      "impact_indicators": [
+        "Client-only controls flagged for backend re-test"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Trust boundary analysis",
+      "objectives": [
+        "Name each boundary and which side enforces each control"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "For each control ask: client-only or server-enforced; record verification tasks for specialists"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Client/server, tenant/tenant, user/admin, first/third-party splits exist"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Understanding",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-11",
+      "impact_indicators": [
+        "Integration surface routed to web/api owners"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Integration and third-party mapping",
+      "objectives": [
+        "Map integrations, their data, and their callback/webhook surface"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "List third-party hosts, webhook URLs, redirect/callback chains, and internal service refs"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Third-party scripts, webhooks, callbacks, or service refs appear"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-12",
+      "impact_indicators": [
+        "Discovery-to-retest loop closes within one round"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Continuous re-analysis",
+      "objectives": [
+        "Merge the discovery, judge whether it expands surface, and emit owner handoffs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Update target-intel.json; emit handoffs with evidence refs; flag playbook re-activation"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Another agent reports a new endpoint/API/object/param/role/flow/integration/tech"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Delivery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-13",
+      "impact_indicators": [
+        "No discovery unrouted at close-out"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Handoff delivery",
+      "objectives": [
+        "Every new item reaches the right specialist with why + evidence + suggested objective"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Write handoffs (to_agent/what/why/evidence_ref/suggested_objective); confirm Manager queued them"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "New attack surface is classified"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Delivery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-14",
+      "impact_indicators": [
+        "Specialists can plan from the model alone"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Model maintenance",
+      "objectives": [
+        "target-intel.json stays current, consistent, and usable by all agents"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Validate model completeness (routes/endpoints/params/objects/roles/flows/boundaries/handoffs/needs-deeper-testing) each round"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "Assessment is ongoing or closing"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "target-intel",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "target-intel.json model (architecture/routes/endpoints/params/objects/roles/flows/trust boundaries)",
+        "JS inventory (bundles/chunks/maps analyzed vs pending)",
+        "Hidden-endpoint table (method+path+source+classification+owner agent)",
+        "Flow map entries (entry/preconditions/transitions/controls/abuse cases)",
+        "Handoff list with evidence refs",
+        "Burp/Caido request IDs or fetch records per claim"
+      ],
+      "id": "TI-15",
+      "impact_indicators": [
+        "Handoffs carry classification + budget, not a bulk target list"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Classify before routing; no auto-probing",
+      "objectives": [
+        "Classify every candidate by function/auth/params/sensitivity/state-change before any request",
+        "Discovery alone never triggers automated requests; specialists probe progressively"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Tag each endpoint read-only vs state-changing; route with a suggested request budget",
+        "Verify no bulk fetch of all discovered paths occurred"
+      ],
+      "tools": [
+        "Burp/Caido proxy",
+        "browser DevTools",
+        "LinkFinder/SecretFinder",
+        "source-map parse",
+        "puppeteer/web-browser",
+        "curl",
+        "jq",
+        "graphql-audit tooling (reference)"
+      ],
+      "trigger_conditions": [
+        "JS-discovered endpoints exist"
+      ],
+      "validation": [
+        "Every endpoint carries a source (traffic/map/string) and confidence (observed/reconstructed/inferred)",
+        "Inferred-only candidates are test proposals, never findings",
+        "Handoffs name an owner agent and a suggested objective",
+        "Model updated on every new discovery (no stale snapshot)"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

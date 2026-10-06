@@ -1,0 +1,486 @@
+{
+  "agent": "reporter",
+  "built_at": "2026-10-02T08:41:07+00:00",
+  "checks": [
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-01",
+      "impact_indicators": [
+        "Format deviations are the top QC reject reason"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Report format compliance",
+      "objectives": [
+        "Every report matches the required structure exactly"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Follow report-structure KB: Title / VRT / CVSS / Description / PoC / Impact x3 / Fix x3 / References"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "A finding is ready to report"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-02",
+      "impact_indicators": [
+        "No invented taxonomy; fallback documented"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "VRT classification",
+      "objectives": [
+        "Classify under the closest Bugcrowd VRT node"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Search VRT KB for the class; note node + id + severity default"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "Vuln class is identified"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-03",
+      "impact_indicators": [
+        "Score follows from proof, not desire"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "CVSS scoring",
+      "objectives": [
+        "Score with CVSS 3.1/4 using demonstrated factors"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Apply cvss-guidance; derive vector; note C/I/A from the demonstrated impact only"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "Severity must be justified"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-04",
+      "impact_indicators": [
+        "Impact-first; never 'could potentially'"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Impact description",
+      "objectives": [
+        "State the real-world impact without exaggeration"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Describe what an attacker gains, on what data/assets, with what proof"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "Impact is asserted"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-05",
+      "impact_indicators": [
+        "Reproducer can replay from the report alone"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "PoC traceability",
+      "objectives": [
+        "Steps to reproduce map to evidence request IDs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Every repro step references the recorded request IDs in evidence"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "PoC is written"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-06",
+      "impact_indicators": [
+        "Evidence hygiene (no cookies/PII values) holds"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Evidence linkage",
+      "objectives": [
+        "Attach validated evidence files; reference validation records"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Link workspace/validated/<id>.validated.json and evidence files; verify redaction"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "Evidence exists per finding"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-07",
+      "impact_indicators": [
+        "Three concrete fix suggestions minimum"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Remediation quality",
+      "objectives": [
+        "Provide actionable, targeted fixes, not generic advice"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Map each fix to the root cause demonstrated"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "Fix guidance is written"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-08",
+      "impact_indicators": [
+        "No broken or guessed URLs"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "References",
+      "objectives": [
+        "Cite real sources (CVEs, writeups, vendor docs)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Reference the KB items used and authoritative external sources only"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "References are beneficial"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-09",
+      "impact_indicators": [
+        "QC failures are fixed before delivery"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Quality control gate",
+      "objectives": [
+        "Self-review before delivery"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run the QC checklist: format, VRT, CVSS, PoC replayability, redaction, duplicates"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "Report draft exists"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "reporter",
+      "category": "Reporting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "finding_id",
+        "CONFIRMED validation record",
+        "Evidence file list per finding",
+        "CWE + CVSS source references"
+      ],
+      "id": "REP-10",
+      "impact_indicators": [
+        "Report source of truth is the validated/ directory"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Final report assembly",
+      "objectives": [
+        "Assemble report/final-report.md + report.json from validated findings only"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Confirm every finding in the report is CONFIRMED; write report.json + final-report.md"
+      ],
+      "tools": [
+        "assess.py playbook-check --agent reporter",
+        "assess.py kb-item",
+        "assess.py validate",
+        "assess.py correlate",
+        "git diff"
+      ],
+      "trigger_conditions": [
+        "All findings are confirmed"
+      ],
+      "validation": [
+        "Only CONFIRMED findings are included",
+        "Format matches report-structure exactly",
+        "Impact is demonstrated, not hypothetical",
+        "References resolve to real sources",
+        "QC checklist completed before delivery"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

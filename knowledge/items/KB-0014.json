@@ -1,0 +1,28 @@
+{
+  "agents": [
+    "reporter",
+    "validator-review",
+    "manager"
+  ],
+  "body_excerpt": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None, 0.1\u20133.9 Low, 4.0\u20136.9 Medium, 7.0\u20138.9 High, 9.0\u201310.0 Critical  Common 3.1 patterns (auth not required unless stated): - IDOR read PII (authenticated): AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N \u2192 ~7.1 High - Auth bypass unauthenticated \u2192 admin: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H \u2192 9.8/10.0 Critical - SSRF \u2192 cloud metadata: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N \u2192 ~9.3 Critical - Stored XSS \u2192 ATO: AV:N/AC:L/",
+  "body_path": "knowledge/library/builtin/cvss-guidance.md",
+  "body_section": "",
+  "category": "Web/API Security",
+  "content_type": "reference",
+  "created_at": "2026-10-05T13:01:05+00:00",
+  "item_id": "KB-0014",
+  "references": [],
+  "source": "builtin",
+  "source_path": "scripts/knowledge_refs/cvss-guidance.md",
+  "subcategory": "Reporting",
+  "summary": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None,",
+  "tags": [
+    "cvss",
+    "cvss4",
+    "scoring",
+    "reporting"
+  ],
+  "technologies": [],
+  "title": "CVSS scoring guidance for bug bounty reports",
+  "vulnerability": ""
+}

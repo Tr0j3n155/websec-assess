@@ -1,0 +1,385 @@
+{
+  "counts": {
+    "items": 15,
+    "scenarios": 0
+  },
+  "generated_at": "2026-10-05T13:01:05+00:00",
+  "items": [
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Bugcrowd Vulnerability Rating Taxonomy (VRT) \u2014 reference  Public taxonomy (github.com/bugcrowd/vulnerability-rating-taxonomy). Normalized reference. When writing a report you MUST select a category that already exists below \u2014 never invent a VRT category. If no perfect match exists, use the closest existing family and record the mapping.  ## Top-level categories and common subcategories  ### Server Security Attacks - Server-Side Request Forgery (SSRF) - Server-Side Template Injection (SSTI) - XML External Entity (XXE) Processing - Subdomain Takeover - Command Injection - Local File Inclusion / Remote File Inclusion / Path Traversal - Format String - Unrestricted File Upload - HTTP Request Smuggling - Web Cache Poisoning / Web Cache Deception - Host Header Injection - CRLF Injection - Insecure Deserialization - Malformed input / input validation  ### Server-Side Injection - SQL Injection (classic, blind, second-order, ORM) - NoSQL Injection (MongoDB/Redis operator injection) - LDAP Inj",
+      "body_path": "knowledge/library/builtin/vrt.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0001",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/vrt.md",
+      "subcategory": "Reporting taxonomy",
+      "summary": "# Bugcrowd Vulnerability Rating Taxonomy (VRT) \u2014 reference  Public taxonomy (github.com/bugcrowd/vulnerability-rating-taxonomy). Normalized reference. When writing a report you MUST select a category that already exists below \u2014 never invent a VRT category. If no perfect match exists, use the closest existing family and record the mapping.  ## Top-level categories and common subcategories  ### Server Security Attacks - Server-Side Request Forgery (SSRF) - Server-Side Template Injection (SSTI) - XML External Entity (XXE) Processing - Subdomain Takeover - Command Injection - Local File Inclusion",
+      "tags": [
+        "vrt",
+        "taxonomy",
+        "reporting",
+        "bugcrowd"
+      ],
+      "technologies": [],
+      "title": "Bugcrowd Vulnerability Rating Taxonomy (VRT) reference",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV injection without code execution - CORS wildcard without credentialed exfiltration PoC - Logout CSRF - Self-XSS - Open redirect alone - OAuth client_secret in mobile app - SSRF DNS-only (no data / no internal access) - Host header injection alone - Rate limit on non-critical forms - Session not invalidated on logout - Concurrent sessions - Internal IP in error message - Missing cookie flags alone  ## Co",
+      "body_path": "knowledge/library/builtin/always-rejected.md",
+      "category": "Web/API Security",
+      "content_type": "false_positive",
+      "item_id": "KB-0002",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/always-rejected.md",
+      "subcategory": "Triage",
+      "summary": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV inject",
+      "tags": [
+        "triage",
+        "false-positive",
+        "never-submit",
+        "validation"
+      ],
+      "technologies": [],
+      "title": "Always-rejected / never-submit bug classes",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | | Stored XSS | admin review surface | admin session hijack \u2192 ATO | | Reflected/DOM XSS | session mechanism, CSRF token source | ATO | | SSRF DNS callback | cloud metadata (169.254.169.254 / IMDS / Azure IMDS; GCP metadata) | IAM credential theft | | SSRF (any) | gopher/http to redis or internal admin | RCE arbitrary request | | Open redirect | OAuth redirect_uri handler | authorization-code theft \u2192 ",
+      "body_path": "knowledge/library/builtin/chain-table.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0003",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/chain-table.md",
+      "subcategory": "Attack chains",
+      "summary": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | |",
+      "tags": [
+        "attack-chain",
+        "chaining",
+        "correlation",
+        "escalation"
+      ],
+      "technologies": [],
+      "title": "Conditional chain table (A-to-B escalation map)",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None, 0.1\u20133.9 Low, 4.0\u20136.9 Medium, 7.0\u20138.9 High, 9.0\u201310.0 Critical  Common 3.1 patterns (auth not required unless stated): - IDOR read PII (authenticated): AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N \u2192 ~7.1 High - Auth bypass unauthenticated \u2192 admin: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H \u2192 9.8/10.0 Critical - SSRF \u2192 cloud metadata: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N \u2192 ~9.3 Critical - Stored XSS \u2192 ATO: AV:N/AC:L/",
+      "body_path": "knowledge/library/builtin/cvss-guidance.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0004",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/cvss-guidance.md",
+      "subcategory": "Reporting",
+      "summary": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None,",
+      "tags": [
+        "cvss",
+        "cvss4",
+        "scoring",
+        "reporting"
+      ],
+      "technologies": [],
+      "title": "CVSS scoring guidance for bug bounty reports",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"{The vulnerability name}\". > Include: > Title, VRT, CVSS, Description, PoC that includes all steps to reproduce, > Impact with exactly 3 numbered points, Recommended Fix with exactly 3 > numbered points, References. Use Markdown.  ## Section requirements  - Title: vulnerability + affected functionality, plus security impact when   appropriate. No generic titles. - VRT: an EXISTING Vulnerability Ra",
+      "body_path": "knowledge/library/builtin/report-structure.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0005",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/report-structure.md",
+      "subcategory": "Reporting",
+      "summary": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"",
+      "tags": [
+        "reporting",
+        "report-format",
+        "markdown",
+        "quality-control"
+      ],
+      "technologies": [],
+      "title": "Bug bounty report structure (required format)",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Bugcrowd Vulnerability Rating Taxonomy (VRT) \u2014 reference  Public taxonomy (github.com/bugcrowd/vulnerability-rating-taxonomy). Normalized reference. When writing a report you MUST select a category that already exists below \u2014 never invent a VRT category. If no perfect match exists, use the closest existing family and record the mapping.  ## Top-level categories and common subcategories  ### Server Security Attacks - Server-Side Request Forgery (SSRF) - Server-Side Template Injection (SSTI) - XML External Entity (XXE) Processing - Subdomain Takeover - Command Injection - Local File Inclusion / Remote File Inclusion / Path Traversal - Format String - Unrestricted File Upload - HTTP Request Smuggling - Web Cache Poisoning / Web Cache Deception - Host Header Injection - CRLF Injection - Insecure Deserialization - Malformed input / input validation  ### Server-Side Injection - SQL Injection (classic, blind, second-order, ORM) - NoSQL Injection (MongoDB/Redis operator injection) - LDAP Inj",
+      "body_path": "knowledge/library/builtin/vrt.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0006",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/vrt.md",
+      "subcategory": "Reporting taxonomy",
+      "summary": "# Bugcrowd Vulnerability Rating Taxonomy (VRT) \u2014 reference  Public taxonomy (github.com/bugcrowd/vulnerability-rating-taxonomy). Normalized reference. When writing a report you MUST select a category that already exists below \u2014 never invent a VRT category. If no perfect match exists, use the closest existing family and record the mapping.  ## Top-level categories and common subcategories  ### Server Security Attacks - Server-Side Request Forgery (SSRF) - Server-Side Template Injection (SSTI) - XML External Entity (XXE) Processing - Subdomain Takeover - Command Injection - Local File Inclusion",
+      "tags": [
+        "vrt",
+        "taxonomy",
+        "reporting",
+        "bugcrowd"
+      ],
+      "technologies": [],
+      "title": "Bugcrowd Vulnerability Rating Taxonomy (VRT) reference",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV injection without code execution - CORS wildcard without credentialed exfiltration PoC - Logout CSRF - Self-XSS - Open redirect alone - OAuth client_secret in mobile app - SSRF DNS-only (no data / no internal access) - Host header injection alone - Rate limit on non-critical forms - Session not invalidated on logout - Concurrent sessions - Internal IP in error message - Missing cookie flags alone  ## Co",
+      "body_path": "knowledge/library/builtin/always-rejected.md",
+      "category": "Web/API Security",
+      "content_type": "false_positive",
+      "item_id": "KB-0007",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/always-rejected.md",
+      "subcategory": "Triage",
+      "summary": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV inject",
+      "tags": [
+        "triage",
+        "false-positive",
+        "never-submit",
+        "validation"
+      ],
+      "technologies": [],
+      "title": "Always-rejected / never-submit bug classes",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | | Stored XSS | admin review surface | admin session hijack \u2192 ATO | | Reflected/DOM XSS | session mechanism, CSRF token source | ATO | | SSRF DNS callback | cloud metadata (169.254.169.254 / IMDS / Azure IMDS; GCP metadata) | IAM credential theft | | SSRF (any) | gopher/http to redis or internal admin | RCE arbitrary request | | Open redirect | OAuth redirect_uri handler | authorization-code theft \u2192 ",
+      "body_path": "knowledge/library/builtin/chain-table.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0008",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/chain-table.md",
+      "subcategory": "Attack chains",
+      "summary": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | |",
+      "tags": [
+        "attack-chain",
+        "chaining",
+        "correlation",
+        "escalation"
+      ],
+      "technologies": [],
+      "title": "Conditional chain table (A-to-B escalation map)",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None, 0.1\u20133.9 Low, 4.0\u20136.9 Medium, 7.0\u20138.9 High, 9.0\u201310.0 Critical  Common 3.1 patterns (auth not required unless stated): - IDOR read PII (authenticated): AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N \u2192 ~7.1 High - Auth bypass unauthenticated \u2192 admin: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H \u2192 9.8/10.0 Critical - SSRF \u2192 cloud metadata: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N \u2192 ~9.3 Critical - Stored XSS \u2192 ATO: AV:N/AC:L/",
+      "body_path": "knowledge/library/builtin/cvss-guidance.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0009",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/cvss-guidance.md",
+      "subcategory": "Reporting",
+      "summary": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None,",
+      "tags": [
+        "cvss",
+        "cvss4",
+        "scoring",
+        "reporting"
+      ],
+      "technologies": [],
+      "title": "CVSS scoring guidance for bug bounty reports",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"{The vulnerability name}\". > Include: > Title, VRT, CVSS, Description, PoC that includes all steps to reproduce, > Impact with exactly 3 numbered points, Recommended Fix with exactly 3 > numbered points, References. Use Markdown.  ## Section requirements  - Title: vulnerability + affected functionality, plus security impact when   appropriate. No generic titles. - VRT: an EXISTING Vulnerability Ra",
+      "body_path": "knowledge/library/builtin/report-structure.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0010",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/report-structure.md",
+      "subcategory": "Reporting",
+      "summary": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"",
+      "tags": [
+        "reporting",
+        "report-format",
+        "markdown",
+        "quality-control"
+      ],
+      "technologies": [],
+      "title": "Bug bounty report structure (required format)",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Bugcrowd Vulnerability Rating Taxonomy (VRT) \u2014 reference  Public taxonomy (github.com/bugcrowd/vulnerability-rating-taxonomy). Normalized reference. When writing a report you MUST select a category that already exists below \u2014 never invent a VRT category. If no perfect match exists, use the closest existing family and record the mapping.  ## Top-level categories and common subcategories  ### Server Security Attacks - Server-Side Request Forgery (SSRF) - Server-Side Template Injection (SSTI) - XML External Entity (XXE) Processing - Subdomain Takeover - Command Injection - Local File Inclusion / Remote File Inclusion / Path Traversal - Format String - Unrestricted File Upload - HTTP Request Smuggling - Web Cache Poisoning / Web Cache Deception - Host Header Injection - CRLF Injection - Insecure Deserialization - Malformed input / input validation  ### Server-Side Injection - SQL Injection (classic, blind, second-order, ORM) - NoSQL Injection (MongoDB/Redis operator injection) - LDAP Inj",
+      "body_path": "knowledge/library/builtin/vrt.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0011",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/vrt.md",
+      "subcategory": "Reporting taxonomy",
+      "summary": "# Bugcrowd Vulnerability Rating Taxonomy (VRT) \u2014 reference  Public taxonomy (github.com/bugcrowd/vulnerability-rating-taxonomy). Normalized reference. When writing a report you MUST select a category that already exists below \u2014 never invent a VRT category. If no perfect match exists, use the closest existing family and record the mapping.  ## Top-level categories and common subcategories  ### Server Security Attacks - Server-Side Request Forgery (SSRF) - Server-Side Template Injection (SSTI) - XML External Entity (XXE) Processing - Subdomain Takeover - Command Injection - Local File Inclusion",
+      "tags": [
+        "vrt",
+        "taxonomy",
+        "reporting",
+        "bugcrowd"
+      ],
+      "technologies": [],
+      "title": "Bugcrowd Vulnerability Rating Taxonomy (VRT) reference",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV injection without code execution - CORS wildcard without credentialed exfiltration PoC - Logout CSRF - Self-XSS - Open redirect alone - OAuth client_secret in mobile app - SSRF DNS-only (no data / no internal access) - Host header injection alone - Rate limit on non-critical forms - Session not invalidated on logout - Concurrent sessions - Internal IP in error message - Missing cookie flags alone  ## Co",
+      "body_path": "knowledge/library/builtin/always-rejected.md",
+      "category": "Web/API Security",
+      "content_type": "false_positive",
+      "item_id": "KB-0012",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/always-rejected.md",
+      "subcategory": "Triage",
+      "summary": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV inject",
+      "tags": [
+        "triage",
+        "false-positive",
+        "never-submit",
+        "validation"
+      ],
+      "technologies": [],
+      "title": "Always-rejected / never-submit bug classes",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | | Stored XSS | admin review surface | admin session hijack \u2192 ATO | | Reflected/DOM XSS | session mechanism, CSRF token source | ATO | | SSRF DNS callback | cloud metadata (169.254.169.254 / IMDS / Azure IMDS; GCP metadata) | IAM credential theft | | SSRF (any) | gopher/http to redis or internal admin | RCE arbitrary request | | Open redirect | OAuth redirect_uri handler | authorization-code theft \u2192 ",
+      "body_path": "knowledge/library/builtin/chain-table.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0013",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/chain-table.md",
+      "subcategory": "Attack chains",
+      "summary": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | |",
+      "tags": [
+        "attack-chain",
+        "chaining",
+        "correlation",
+        "escalation"
+      ],
+      "technologies": [],
+      "title": "Conditional chain table (A-to-B escalation map)",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None, 0.1\u20133.9 Low, 4.0\u20136.9 Medium, 7.0\u20138.9 High, 9.0\u201310.0 Critical  Common 3.1 patterns (auth not required unless stated): - IDOR read PII (authenticated): AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N \u2192 ~7.1 High - Auth bypass unauthenticated \u2192 admin: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H \u2192 9.8/10.0 Critical - SSRF \u2192 cloud metadata: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N \u2192 ~9.3 Critical - Stored XSS \u2192 ATO: AV:N/AC:L/",
+      "body_path": "knowledge/library/builtin/cvss-guidance.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0014",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/cvss-guidance.md",
+      "subcategory": "Reporting",
+      "summary": "# CVSS scoring guidance  Normalized from the system Report-Writer agent. The required bug-bounty report must state: CVSS version, vector, score, and a short justification. The score must match the actual DEMONSTRATED impact \u2014 never inflate to the class maximum.  ## CVSS 3.1 (base metrics)  - AV (Attack Vector): N=Network, A=Adjacent, L=Local, P=Physical - AC (Attack Complexity): L=Low, H=High - PR (Privileges Required): N=None, L=Low (user), H=High (admin) - UI (User Interaction): N=None, R=Required - S (Scope): U=Unchanged, C=Changed - C/I/A: H=High, L=Low, N=None - Severity bands: 0.0 None,",
+      "tags": [
+        "cvss",
+        "cvss4",
+        "scoring",
+        "reporting"
+      ],
+      "technologies": [],
+      "title": "CVSS scoring guidance for bug bounty reports",
+      "vulnerability": ""
+    },
+    {
+      "agents": [
+        "reporter",
+        "validator-review",
+        "manager"
+      ],
+      "body_excerpt": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"{The vulnerability name}\". > Include: > Title, VRT, CVSS, Description, PoC that includes all steps to reproduce, > Impact with exactly 3 numbered points, Recommended Fix with exactly 3 > numbered points, References. Use Markdown.  ## Section requirements  - Title: vulnerability + affected functionality, plus security impact when   appropriate. No generic titles. - VRT: an EXISTING Vulnerability Ra",
+      "body_path": "knowledge/library/builtin/report-structure.md",
+      "category": "Web/API Security",
+      "content_type": "reference",
+      "item_id": "KB-0015",
+      "source": "builtin",
+      "source_path": "scripts/knowledge_refs/report-structure.md",
+      "subcategory": "Reporting",
+      "summary": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"",
+      "tags": [
+        "reporting",
+        "report-format",
+        "markdown",
+        "quality-control"
+      ],
+      "technologies": [],
+      "title": "Bug bounty report structure (required format)",
+      "vulnerability": ""
+    }
+  ],
+  "scenarios": []
+}

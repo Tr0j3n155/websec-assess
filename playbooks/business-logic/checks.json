@@ -1,0 +1,941 @@
+{
+  "agent": "business-logic",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-01",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Registration-state logic",
+      "objectives": [
+        "Registration workflow abuse: activation skipping, duplicate, race, privilege injection"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "registration"
+      ],
+      "tests": [
+        "Skip verification steps; race activation; inject role/credits at signup on a test account"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Multi-step registration (verify, invite, approve) exists"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-02",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Subscription lifecycle",
+      "objectives": [
+        "Plan/entitlement confusion: downgrade while keeping features, metadata tampering"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "subscription"
+      ],
+      "tests": [
+        "Change plan metadata mid-cycle on a test account; verify entitlement checks are server-side"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Paid subscription plans exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-03",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Payment / checkout",
+      "objectives": [
+        "Price, quantity, currency, or fee tampering that the server accepts"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "payments"
+      ],
+      "tests": [
+        "Mutate amount/qty/currency/price fields and complete a controlled test checkout",
+        "Proof: a payment intent paid less than the order total"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Orders or checkout flows exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-04",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Refund / reversal flow",
+      "objectives": [
+        "Refund abuse: unlimited, reversed entitlements, negative amounts"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "refunds"
+      ],
+      "tests": [
+        "Repeat refunds; refund after entitlement revoked; negative quantity refund paths"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Refunds or order reversals exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-05",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Invitation abuse",
+      "objectives": [
+        "Invitation reuse, mass invite, role escalation, cross-org"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "invitations"
+      ],
+      "tests": [
+        "Replay invitations unexpired; invite beyond limit; assign higher role via invite"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Teams/orgs can invite"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-06",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Approval workflow",
+      "objectives": [
+        "Self-approve, bypass approver, or act before approval"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "approvals"
+      ],
+      "tests": [
+        "Submit and approve from the same identity; invoke approval as non-approver"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Two+ party approval flows exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-07",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Role / ownership transfer",
+      "objectives": [
+        "Transfer, steal, or self-grant ownership via flow manipulation"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "ownership"
+      ],
+      "tests": [
+        "Self-transfer ownership mid-org; transfer to attacker-controlled member then escalate"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Ownership or role transfer exists (org owner, project admin)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Privilege Escalation"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-08",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Sharing / collaboration",
+      "objectives": [
+        "Share escalation, access-control bypass via shared links/paths"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "sharing"
+      ],
+      "tests": [
+        "Leak counts/visibility through shared session or unguessable-but-enumerable links"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Resources can be shared/collaborated"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-09",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Limits and quotas",
+      "objectives": [
+        "Exceed limits via identity/plan/timing manipulation"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "limits"
+      ],
+      "tests": [
+        "Growth-limited feature across user sessions/tenants with the same underlying entitlement"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Per-user/per-plan limits (files, seats, requests) exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-10",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Credits / account balance",
+      "objectives": [
+        "Balance inflation, double-spend, negative balances"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "credits"
+      ],
+      "tests": [
+        "Controlled credit transactions with race and negative-value probes"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Credits, balances, or wallets exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Race Condition/TOCTOU"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-11",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Coupon / promo application",
+      "objectives": [
+        "Stack, reuse, brute-force, or self-apply coupons beyond policy"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "coupons"
+      ],
+      "tests": [
+        "Coupon stacking across carts; single-use reuse; code enumeration at scale"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Coupons or promo codes exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-12",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Usage / consumption controls",
+      "objectives": [
+        "Bypass consumption limits via reset or metric confusion"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "usage"
+      ],
+      "tests": [
+        "Reset counters with identity changes; use un-metered endpoints for the billed capability"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Usage metering (calls, minutes, storage) exists"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-13",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "State transitions",
+      "objectives": [
+        "Illegal transitions the client permits but the server should reject"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "state-machine"
+      ],
+      "tests": [
+        "Move objects forward/backward beyond valid states via direct API calls"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Objects have lifecycle states (draft->submitted->approved->shipped)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-14",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Workflow step skipping",
+      "objectives": [
+        "Skip prerequisite steps (payment, verification, agreement) and still reach the end state"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "step-skip"
+      ],
+      "tests": [
+        "Call the terminal step directly with no prior state"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Multi-step workflows exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-15",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Workflow reorder / reversal",
+      "objectives": [
+        "Reorder or replay steps to get state the product never allows"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "reorder"
+      ],
+      "tests": [
+        "Reorder the transition sequence on a test object and observe final state"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Stateful flows with ordered steps"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-16",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Race duplication",
+      "objectives": [
+        "Duplicate a single-use effect (redeem, mint, claim, rent)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "race"
+      ],
+      "tests": [
+        "HTTP/2 single-packet burst the redeem/claim endpoint on two test accounts"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Double-spend/coupon/redemption/approval targets exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Race Condition/TOCTOU"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-17",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Single-use token reuse",
+      "objectives": [
+        "Reuse consumed tokens for repeated effect"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "reuse"
+      ],
+      "tests": [
+        "Consume a token, then replay it after state commit"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "One-time codes/links/invites exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "business-logic",
+      "category": "Delivery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-18",
+      "impact_indicators": [
+        "Impact is demonstrated, not theoretical"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Logic evidence package",
+      "objectives": [
+        "Demonstrate financial/entitlement impact with capacity proof"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Complete a controlled end-to-end proof (paid less, got more, used twice) on test data",
+        "Record every request with request IDs and cross-account results"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "A business-logic claim is confirmed"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "business-logic",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "BL-19",
+      "impact_indicators": [
+        "Invariant proven with the smallest run set"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Minimal workflow execution",
+      "objectives": [
+        "Understand the invariant first; run the minimum sequence; vary one condition at a time",
+        "No mass replay; races only with explicit go-ahead and minimal counts"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "One happy-path run, then one modified run per hypothesis; no loops beyond proof",
+        "Race probes bounded to single digits and Manager-approved"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "turbo-intruder / HTTP2 single-packet",
+        "two test accounts"
+      ],
+      "trigger_conditions": [
+        "Any stateful workflow test"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

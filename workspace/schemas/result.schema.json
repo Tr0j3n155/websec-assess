@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskResult",
+  "type": "object",
+  "required": ["task_id", "agent", "status"],
+  "properties": {
+    "task_id": {"type": "string", "pattern": "^TASK-[0-9]{3}$"},
+    "agent": {"type": "string"},
+    "status": {"enum": ["completed", "no_findings", "error", "blocked"]},
+    "summary": {"type": "string"},
+    "endpoints_tested": {"type": "array", "items": {"type": "object"}},
+    "findings": {"type": "array", "items": {"type": "string", "pattern": "^FINDING-[0-9]{3}$"}},
+    "evidence_files": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "request_counts": {"type": "object"},
+    "request_count_total": {"type": "number"},
+    "controlled_execution": {"type": "string"},
+    "coverage_counters": {"type": "object"}
+  }
+}

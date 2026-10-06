@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Handoff",
+  "type": "object",
+  "required": [
+    "handoff_id",
+    "source_task",
+    "source_agent",
+    "destination_agent",
+    "reason",
+    "specific_items",
+    "expected_action",
+    "status"
+  ],
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^HANDOFF-[0-9]{3}$"
+    },
+    "source_task": {
+      "type": "string",
+      "pattern": "^TASK-[0-9]{3}$"
+    },
+    "source_agent": {
+      "type": "string"
+    },
+    "destination_agent": {
+      "type": "string"
+    },
+    "destination_task": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "specific_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_action": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "completed",
+        "returned",
+        "cancelled"
+      ]
+    },
+    "result_summary": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    }
+  }
+}

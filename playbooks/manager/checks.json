@@ -1,0 +1,2488 @@
+{
+  "agent": "manager",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-01",
+      "impact_indicators": [
+        "Surface is complete enough to activate playbooks without ambiguity"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Surface intake is complete and actionable",
+      "objectives": [
+        "Assessment.json agrees with the authorized scope",
+        "attack-surface.json lists hosts/endpoints/features and selected employees"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py surface --check`; fix schema violations",
+        "Verify selected agents match the surface summary",
+        "Confirm no out-of-scope host is present"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "A new authorized target or asset list is in scope",
+        "Manager receives the first surface handoff"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-02",
+      "impact_indicators": [
+        "Task queue has one runnable unit per playbook activation"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Agent work is delegated, never run by the Manager itself",
+      "objectives": [
+        "Every applicable playbook check is claimed by exactly one employee task"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Create TASK-* entries with objective + agent via `assess.py mk-task`",
+        "Keep `task: deny` on all employees; the Manager only inspects"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Checks are applicable and need execution"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-03",
+      "impact_indicators": [
+        "Employee knows its full check list at kickoff"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Playbooks are loaded for every selected employee",
+      "objectives": [
+        "Each selected employee loads its playbook before testing"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py playbook-show --agent <name>` per selected employee",
+        "Pass the aplaybook context to the employee prompt"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "New engagement or surface change"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-04",
+      "impact_indicators": [
+        "Coverage state reflects actual executed checks"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Employee checks are inspected for adherence",
+      "objectives": [
+        "Completed checks map to real behavior on the surface",
+        "Skipped/blocked checks carry concrete reasons"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py playbook-check --agent <name>` after each result",
+        "Reject claims without baseline-vs-modified evidence"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "An employee reports task results or findings"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-05",
+      "impact_indicators": [
+        "No employee waits on a producer that is still queued"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Work is sequenced by dependency, not convenience",
+      "objectives": [
+        "Recon precedes exploitation; authz depends on recon; reporting depends on validation"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Use `assess.py next` and `assess.py replan` to pick the next runnable task",
+        "Set dependencies with `mk-task --dep`"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Multiple checks are applicable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-06",
+      "impact_indicators": [
+        "Coverage report shows remaining work for every agent"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Progress is tracked at the check level",
+      "objectives": [
+        "applicable / completed / skipped / blocked / pending are accurate per agent"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py playbook-coverage` and read gaps",
+        "Record each completed/skipped/blocked check via playbook-record"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Tasks complete or findings are rejected"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-07",
+      "impact_indicators": [
+        "Gap list is empty or every gap is justified"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Coverage gaps are converted into new tasks",
+      "objectives": [
+        "No applicable check is left pending without a task",
+        "Coverage gaps (categories with zero applicable checks against a matching feature) are documented"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Compare playbook-coverage vs attack-surface features",
+        "Create tasks for each gap or record an explicit skip"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Coverage shows pending applicable checks or unassigned surface"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-08",
+      "impact_indicators": [
+        "Correlation report precedes any report writing"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Findings are correlated across employees",
+      "objectives": [
+        "Duplicate findings are merged before reporting",
+        "Related primitives are chained for severity"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py correlate --field endpoint` and `--chains`",
+        "Assign one owner to each merged group"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "A finding from one employee shares endpoint/identity/root cause with another"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-09",
+      "impact_indicators": [
+        "Chained findings carry the demonstrated end-state, not the primitive alone"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Attack chains from the chain table are considered",
+      "objectives": [
+        "Each confirmed primitive is checked against the conditional chain table for a higher-value chain"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Read the chain-table KB reference",
+        "Decide chain feasibility with the owning employee"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "A low/medium primitive is confirmed"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-10",
+      "impact_indicators": [
+        "Validation backlog is empty before reporting"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Validation is gate-kept before reporting",
+      "objectives": [
+        "No finding reaches reporter before a CONFIRMED validator decision"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py validate <finding_id> CONFIRMED` only on reproduced evidence",
+        "Check always-rejected KB classes are excluded"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every finding marked suspected/validation_pending"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-11",
+      "impact_indicators": [
+        "Report source of truth is the validated/ directory"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Only validated findings reach the reporter",
+      "objectives": [
+        "Reporter input is only CONFIRMED findings",
+        "Reporter playbook is complete before writing"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py playbook-check --agent reporter`",
+        "Verify workspace/report contains (FINDING-id).report.md + report.json"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Reporting phase starts"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-12",
+      "impact_indicators": [
+        "Completeness statement lists the coverage snapshot as its evidence"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Completeness is declared with evidence",
+      "objectives": [
+        "Zero pending applicable checks",
+        "Zero validation backlog",
+        "No blocked check without a clear un-block path"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run `assess.py playbook-coverage`; confirm every agent shows pending=0",
+        "Confirm all discovered findings are confirmed/rejected/reported",
+        "Document residual risk (justified skips and blocked checks)"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Manager is asked to close the engagement or move on"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-13",
+      "impact_indicators": [
+        "No discovery sits unclassified; attack surface grows iteratively, never frozen at recon"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Target Intelligence runs early and continuously",
+      "objectives": [
+        "target-intel builds the app model right after recon (TASK-002)",
+        "Every later discovery triggers target-intel re-analysis and new specialist tasks when surface expands"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify target-intel.json exists and is newer than the last discovery",
+        "Route new endpoints/flows/roles to owner agents; confirm follow-up tasks created or explicitly declined with reason"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "New engagement starts",
+        "Any agent discovers a new endpoint/API/object/param/role/flow/integration/auth mechanism"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-14",
+      "impact_indicators": [
+        "Coverage report distinguishes negative from untested from blocked"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Finding lifecycle states are tracked distinctly",
+      "objectives": [
+        "Every item sits in exactly one state: not_tested / tested_negative / tested_blocked / needs_validation / potential / confirmed / duplicate / out_of_scope",
+        "No stage marked complete merely because an agent produced output"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Reconcile task results + findings + validation records against the 8 states each round",
+        "Reject stage-complete claims that lack tested-endpoint/flow lists and remaining-work accounting"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Tasks complete, findings move, coverage is reviewed"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-15",
+      "impact_indicators": [
+        "No bundle/flow left in unknown state at close-out"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "JS / flow / integration coverage is verified",
+      "objectives": [
+        "All relevant bundles/chunks/maps analyzed (or blocked with reason)",
+        "Important flows mapped with trust boundaries",
+        "Integrations/webhooks/third-party surface routed to owners"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Compare target-intel JS inventory + flow map against attack-surface features before closing",
+        "Create follow-ups for unanalyzed bundles/flows or record explicit skip reasons"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "JS bundles, app flows, or integrations exist on the surface"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-16",
+      "impact_indicators": [
+        "No required capability silently unused; no wasteful tool spam"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Skills and MCPs are selected per task, then recorded",
+      "objectives": [
+        "Each task names the skill/MCP capability it needs (not every MCP for every task)",
+        "Results record which skill/MCP produced each discovery; missing-but-required usage is sent back"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Check task prompts carry skill/MCP guidance; check results carry skill_used/mcp_used",
+        "Re-task when an agent skipped a clearly-required skill/MCP (e.g. browser for SPA auth, burp for replay evidence)"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every delegation and every result review"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Orchestration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "MGR-17",
+      "impact_indicators": [
+        "Zero unjustified high-volume operations; intelligent coverage per request"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Controlled execution is enforced on every task",
+      "objectives": [
+        "No employee runs mass, blind, or destructive traffic",
+        "Coverage is judged by evidence quality, never by request count"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Scope each task with an explicit request budget and a read-only-first rule; reject mass-action plans before delegation",
+        "On results, verify the mass-action prevention gate was applied and volume was justified; send back unjustified volume for re-scoping"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every delegation and every result review"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-01",
+      "impact_indicators": [
+        "100% of new tasks carry manifests"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Task manifest exists before execution",
+      "objectives": [
+        "No task starts without a machine-readable manifest (phases, checks, scope, outputs, completion criteria)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify mk-task created a manifest; reject start on tasks with missing manifest fields"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every delegation"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-02",
+      "impact_indicators": [
+        "Assigned count matches delegation scope"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Assigned inventory is explicitly tracked",
+      "objectives": [
+        "Assigned inventory is enumerated in the task file and reconcilable"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Seed or add items via task-seed-items/task-add-items; compare task-items counters against delegation scope"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every task with assigned items"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-03",
+      "impact_indicators": [
+        "remaining_items == 0 at ready_for_audit"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Every assigned item receives a terminal disposition",
+      "objectives": [
+        "No item remains pending/in_progress at completion; every terminal state carries its required refs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run readiness; list remaining_ids; demand disposition or documented handoff for each"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every task result review and every audit"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-04",
+      "impact_indicators": [
+        "Zero completions with remaining items"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Partial coverage cannot produce COMPLETE",
+      "objectives": [
+        "Reject narrative completion while assigned work is unaccounted for"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Refuse result completed/no_findings on manifest tasks; require ready_for_audit plus audit PASS"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any completion claim with unresolved work"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-05",
+      "impact_indicators": [
+        "No required check left not_tested at complete"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Required checks cannot remain silently untested",
+      "objectives": [
+        "Distinguish not_tested from tested_negative; a missing record blocks completion"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify each required check via task record or global playbook record; treat absent records as not_tested"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every audit"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-06",
+      "impact_indicators": [
+        "Latest snapshot matches live inventory at audit"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Dynamic discoveries expand or formally hand off scope",
+      "objectives": [
+        "Inventory grows with provenance; completion always reconciles against the latest inventory"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Add discoveries via task-add-items with source/parent_item; confirm snapshots track growth; reject completion against stale scope"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any agent reports newly discovered in-scope items"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-07",
+      "impact_indicators": [
+        "Zero parents completed over open children"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Unresolved child tasks block parent completion",
+      "objectives": [
+        "Parent stays non-terminal while any child is incomplete"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "List children_of(parent); fail readiness while any child is non-terminal"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any parent task approaching completion"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-08",
+      "impact_indicators": [
+        "Zero completions over pending handoffs"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Unresolved handoffs block dependent completion",
+      "objectives": [
+        "Handoffs resolve (completed/returned) before dependent completion; no orphaned handoffs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Track handoff pending->accepted->completed->returned; replan unresolved handoffs to the destination agent"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any task with outbound handoffs approaching completion"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-09",
+      "impact_indicators": [
+        "Every complete task has a PASS audit record"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Manager independently reconciles completion",
+      "objectives": [
+        "Manifest vs agent state vs inventory vs checks vs handoffs vs dependencies vs evidence compared by the Manager, never trusted from narrative"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run audit; on FAIL move to needs_replan with reasons; never accept 'completed' as evidence by itself"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every ready_for_audit task"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-10",
+      "impact_indicators": [
+        "Zero tasks reset or falsely completed after interruption"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Recovery resumes from persisted task state",
+      "objectives": [
+        "Resume from remaining items; never reset to zero or complete a dead session"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run task-resume; continue remaining_ids; verify counters survive restarts"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Interruption, restart, timeout, or tool failure"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-11",
+      "impact_indicators": [
+        "Zero stale completions standing"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Stale completion is invalidated after scope expansion",
+      "objectives": [
+        "Completion binds to the latest inventory; expansion reopens the task"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Detect complete tasks with non-terminal items via check/status; task-reopen to needs_replan and reconcile"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "New in-scope items discovered after a task completed"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Accountability",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "TASK-ACCOUNT-12",
+      "impact_indicators": [
+        "Coverage judged by disposition, not volume"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Completion is not based on request count",
+      "objectives": [
+        "request_count never substitutes for task_coverage; minimal necessary requests with full analysis can complete"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Confirm audit Q12; flag volume anomalies as warnings/breaches, never as coverage proof"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every audit"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-01",
+      "impact_indicators": [
+        "No endpoint tested without a recorded semantic reading"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Every relevant endpoint receives semantic attacker analysis",
+      "objectives": [
+        "Endpoint classified semantically; abuse-hypotheses generated before testing"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Require abuse-hypotheses output (classification + dimensions) in the task result or notes"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any endpoint assigned to a specialist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-02",
+      "impact_indicators": [
+        "Hypotheses reference applicable dimensions only"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Security-relevant dimensions are identified before testing",
+      "objectives": [
+        "Only semantically relevant dimensions drive hypotheses; irrelevant ones suppressed"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify dimensions list on hypotheses; reject dimension-spray testing"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any surface entering a hunt task"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-03",
+      "impact_indicators": [
+        "Probe-to-hypothesis traceability complete"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Hypotheses are generated from semantics, not random mutation",
+      "objectives": [
+        "Each probe traces to a named assumption + forbidden capability"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Check result notes map probes to hypothesis pattern_ids; reject unjustified mutation"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every hunt task plan"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-04",
+      "impact_indicators": [
+        "Every surface has a recorded forbidden set"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Forbidden capabilities are explicitly considered",
+      "objectives": [
+        "The 'NO' is enumerated per surface (find_the_no) before testing"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Require forbidden-capability statements in task planning notes"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every hunt task plan"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-05",
+      "impact_indicators": [
+        "Assumptions auditable per claim"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Security assumptions are identified",
+      "objectives": [
+        "Assumptions under attack are named per hypothesis"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify assumption field present on hypotheses and findings where applicable"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every hunt task plan"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-06",
+      "impact_indicators": [
+        "No single-interface-only verdicts on multi-interface surface"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Relevant alternate paths are considered",
+      "objectives": [
+        "Alternate method/version/workflow/role paths tested with the same minimal-change discipline"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Require alternate-path probes for multi-interface capabilities or a recorded reason"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any capability reachable via multiple interfaces"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-07",
+      "impact_indicators": [
+        "Capability node per confirmed finding"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Confirmed findings create capabilities",
+      "objectives": [
+        "Machine-readable attacker capability recorded in the attack graph"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run abuse-capability; verify attack-graph node with evidence refs"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every confirmed finding"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-08",
+      "impact_indicators": [
+        "No capability without escalation disposition"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Confirmed capabilities trigger escalation analysis",
+      "objectives": [
+        "Escalation probes generated and dispositioned (tested or explicitly declined with reason)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run abuse-escalate; create follow-up tasks or record decline rationale"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every recorded capability"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-09",
+      "impact_indicators": [
+        "Cross-agent capabilities routed, never dropped"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Cross-agent capability routing is supported",
+      "objectives": [
+        "Structured handoff creates a targeted task for the receiving agent"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify handoff record with expected action; track result return to originator"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Capability relevant to another agent's specialty"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-10",
+      "impact_indicators": [
+        "Attack graph edges carry causal basis + confirmation state"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Causal chains are represented explicitly",
+      "objectives": [
+        "Chain edges recorded with causal basis; unconfirmed edges flagged needs_evidence"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run abuse-chains --record; validator confirms edges before impact claims"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Two or more related capabilities exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-11",
+      "impact_indicators": [
+        "No URL-based duplicates; no unrelated aggregation"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Deduplication uses root-cause fingerprints",
+      "objectives": [
+        "Fingerprint (primitive+assumption+control+boundary+impact); classify NEW/VARIANT/ESCALATION/CHAIN/DUPLICATE"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run abuse-dedup; group same-root-cause surfaces; separate materially different boundaries"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every new finding before reporting"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-12",
+      "impact_indicators": [
+        "Findings never close tasks early"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Finding discovery does not terminate assigned coverage",
+      "objectives": [
+        "Coverage continues to terminal disposition on all items"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify readiness still gates on remaining items after findings land"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any task with a confirmed finding and remaining items"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-13",
+      "impact_indicators": [
+        "Latest-inventory reconciliation holds"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Dynamic discoveries expand task scope",
+      "objectives": [
+        "Inventory grows with provenance; target-intel model updated; hypotheses regenerated"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Require task-add-items + target-intel update + fresh abuse-hypotheses for the discovery"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "New surface/object/state/control discovered mid-task"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-14",
+      "impact_indicators": [
+        "Zero mass-testing regressions"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Controlled execution remains enforced",
+      "objectives": [
+        "Minimal probes, bounded budgets, authorized scope; no fuzzing/spraying/brute force"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify probe budgets in results; reject volume-as-coverage"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every hypothesis test"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-15",
+      "impact_indicators": [
+        "No stale-model testing"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Target Intelligence is continuously updated",
+      "objectives": [
+        "Living model; new coverage evaluated against prior conclusions"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Confirm target-intel update + re-analysis tasks where coverage impact exists"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Any new endpoint/object/role/tenant/workflow/state/parameter/sink/source/API/integration/boundary/control"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-16",
+      "impact_indicators": [
+        "Reported impact == demonstrated impact"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Validator can reject unsupported impact claims",
+      "objectives": [
+        "Impact beyond demonstrated evidence is rejected or downgraded with rationale"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify validator_notes address impact scope; overclaims do not reach the reporter"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every validation decision"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-17",
+      "impact_indicators": [
+        "Zero unvalidated findings reported"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Reporter cannot bypass validation",
+      "objectives": [
+        "Only validator-CONFIRMED findings reported; chains reported with confirmation state"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify validated records precede report assembly"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every reporting package"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-18",
+      "impact_indicators": [
+        "No finding closed without escalation disposition"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "All mandatory post-finding questions are answered",
+      "objectives": [
+        "Capability, boundary, escalation, scope, chain, and max provable impact recorded"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Require post-finding answers in finding notes or linked escalation tasks"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every confirmed finding before it is fully investigated"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-19",
+      "impact_indicators": [
+        "No family left unjudged"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Relevant security dimensions are covered across vulnerability families",
+      "objectives": [
+        "Auth, authz, injection, business logic, client-side, API/GraphQL/WS, SSRF, file, OAuth/SSO/JWT, cache/HTTP/host, cloud/config dimensions each judged applicable-or-negative with reason"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Walk dimension groups against target-intel; record negatives explicitly"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Assessment close-out review"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-20",
+      "impact_indicators": [
+        "Hypothesis-driven coverage per family"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "No vulnerability family depends exclusively on a static checklist",
+      "objectives": [
+        "At least one semantic hypothesis per applicable family beyond checklist checks"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify abuse-hypotheses output exists for each active family"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every family with applicable surface"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-21",
+      "impact_indicators": [
+        "Escalation edges proven step by step"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Capability escalation is evidence-backed",
+      "objectives": [
+        "Each escalation step has its own minimal test + evidence; no assumed ladders"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify evidence per escalation edge; reject assumed escalation"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every escalation claim"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "manager",
+      "category": "Universal Hunter",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "UNIVERSAL-22",
+      "impact_indicators": [
+        "No correlational chains reported as causal"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Cross-agent chains require causal evidence",
+      "objectives": [
+        "Causal A-enables-B evidence confirmed by validator before chain impact is claimed"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify chain edge confirmation state in attack graph before reporting chain impact"
+      ],
+      "tools": [
+        "assess.py playbook-check",
+        "assess.py playbook-coverage",
+        "assess.py status",
+        "assess.py correlate",
+        "assess.py replan"
+      ],
+      "trigger_conditions": [
+        "Every proposed cross-agent chain"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

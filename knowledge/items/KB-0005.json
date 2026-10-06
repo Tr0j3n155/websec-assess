@@ -1,0 +1,28 @@
+{
+  "agents": [
+    "reporter",
+    "validator-review",
+    "manager"
+  ],
+  "body_excerpt": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"{The vulnerability name}\". > Include: > Title, VRT, CVSS, Description, PoC that includes all steps to reproduce, > Impact with exactly 3 numbered points, Recommended Fix with exactly 3 > numbered points, References. Use Markdown.  ## Section requirements  - Title: vulnerability + affected functionality, plus security impact when   appropriate. No generic titles. - VRT: an EXISTING Vulnerability Ra",
+  "body_path": "knowledge/library/builtin/report-structure.md",
+  "body_section": "",
+  "category": "Web/API Security",
+  "content_type": "reference",
+  "created_at": "2026-09-14T04:56:30+00:00",
+  "item_id": "KB-0005",
+  "references": [],
+  "source": "builtin",
+  "source_path": "scripts/knowledge_refs/report-structure.md",
+  "subcategory": "Reporting",
+  "summary": "# Bug bounty report structure (required format)  The system Report Agent MUST generate every report with EXACTLY this structure, written in Markdown:      # Title      ## VRT      ## CVSS      ## Description      ## Proof of Concept      ## Impact     1. First impact point.     2. Second impact point.     3. Third impact point.      ## Recommended Fix     1. First remediation point.     2. Second remediation point.     3. Third remediation point.      ## References  Governing instruction (the Report Agent follows this verbatim for each finding):  > Write a bug bounty report for the following \"",
+  "tags": [
+    "reporting",
+    "report-format",
+    "markdown",
+    "quality-control"
+  ],
+  "technologies": [],
+  "title": "Bug bounty report structure (required format)",
+  "vulnerability": ""
+}

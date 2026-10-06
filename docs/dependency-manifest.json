@@ -1,0 +1,537 @@
+{
+  "schema": "dependency-manifest/1",
+  "agents": [
+    "agents/api.md",
+    "agents/auth.md",
+    "agents/authz.md",
+    "agents/browser-walker.md",
+    "agents/business-logic.md",
+    "agents/client-side.md",
+    "agents/manager.md",
+    "agents/recon.md",
+    "agents/reporter.md",
+    "agents/target-intel.md",
+    "agents/validator-review.md",
+    "agents/web.md"
+  ],
+  "skills": [
+    "web2-vuln-classes",
+    "graphql-audit",
+    "report-writing",
+    "credential-attack",
+    "mobile-pentest",
+    "telegram-notification",
+    "triage-validation",
+    "bug-bounty",
+    "client-reverse",
+    "web2-recon",
+    "bb-methodology",
+    "caveman",
+    "security-arsenal"
+  ],
+  "scripts": [
+    "scripts/accountability.py",
+    "scripts/api_contract.py",
+    "scripts/askg.py",
+    "scripts/assess.py",
+    "scripts/asset_inventory.py",
+    "scripts/auth_state.py",
+    "scripts/browser_lease.py",
+    "scripts/capabilities.py",
+    "scripts/caveman_comm.py",
+    "scripts/chain_engine.py",
+    "scripts/common.py",
+    "scripts/coverage_contracts.py",
+    "scripts/coverage_engine.py",
+    "scripts/findings.py",
+    "scripts/flow_issues.py",
+    "scripts/global_bridge.py",
+    "scripts/gmail_workflows.py",
+    "scripts/identity_graph.py",
+    "scripts/identity_manager.py",
+    "scripts/integrations.py",
+    "scripts/invariants.py",
+    "scripts/knowledge.py",
+    "scripts/lead_to_finding.py",
+    "scripts/leads.py",
+    "scripts/manager_start.py",
+    "scripts/model_delegation.py",
+    "scripts/oast_mobile.py",
+    "scripts/opencode_session.py",
+    "scripts/operations.py",
+    "scripts/playbook.py",
+    "scripts/playbook_core.py",
+    "scripts/replan.py",
+    "scripts/report_validate.py",
+    "scripts/session_registry.py",
+    "scripts/surface.py",
+    "scripts/sweep.py",
+    "scripts/task_queue.py",
+    "scripts/telegram_commands.py",
+    "scripts/telegram_listener.py",
+    "scripts/telegram_notify.py",
+    "scripts/test_accountability.py",
+    "scripts/test_askg.py",
+    "scripts/test_methodology.py",
+    "scripts/test_orchestration_hardening.py",
+    "scripts/test_universal_abuse.py",
+    "scripts/test_wiring.py",
+    "scripts/test_xss_specialist.py",
+    "scripts/threat_model.py",
+    "scripts/triage_gate.py",
+    "scripts/universal_abuse.py",
+    "scripts/validate_workspace.py",
+    "scripts/xss_specialist.py"
+  ],
+  "tests": [
+    "scripts/test_accountability.py",
+    "scripts/test_askg.py",
+    "scripts/test_methodology.py",
+    "scripts/test_orchestration_hardening.py",
+    "scripts/test_universal_abuse.py",
+    "scripts/test_wiring.py",
+    "scripts/test_xss_specialist.py",
+    "scripts/tests/test_caveman_comm.py",
+    "scripts/tests/test_dynamic_identity.py",
+    "scripts/tests/test_manager_loop.py",
+    "scripts/tests/test_manager_start.py",
+    "scripts/tests/test_model_delegation.py",
+    "scripts/tests/test_telegram_control_plane.py",
+    "scripts/tests/test_telegram_notify.py"
+  ],
+  "config": [
+    "opencode.json",
+    "opencode.jsonc.example",
+    "bootstrap/install.sh"
+  ],
+  "docs": [
+    "docs/ARCHITECTURE.md",
+    "docs/CAPABILITY-INVENTORY.md",
+    "docs/GLOBAL-RUNTIME-AUDIT.md",
+    "docs/HARDENING-GAP-AUDIT.md",
+    "docs/ORCHESTRATION-HARDENING-AUDIT.md",
+    "docs/REFERENCE-MAPPING.md",
+    "docs/RUNTIME-WIRING-AUDIT.md",
+    "docs/XSS_SPECIALIST.md",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "supporting_resources": [
+    "knowledge/index.json",
+    "knowledge/sources.json",
+    "knowledge/items/KB-0001.json",
+    "knowledge/items/KB-0002.json",
+    "knowledge/items/KB-0003.json",
+    "knowledge/items/KB-0004.json",
+    "knowledge/items/KB-0005.json",
+    "playbooks/validator-review/PLAYBOOK.md",
+    "playbooks/validator-review/checks.json",
+    "playbooks/manager/PLAYBOOK.md",
+    "playbooks/manager/checks.json",
+    "playbooks/api/PLAYBOOK.md",
+    "playbooks/api/checks.json",
+    "playbooks/reporter/PLAYBOOK.md",
+    "playbooks/reporter/checks.json",
+    "playbooks/auth/PLAYBOOK.md",
+    "playbooks/auth/checks.json",
+    "playbooks/authz/PLAYBOOK.md",
+    "playbooks/authz/checks.json",
+    "playbooks/client-side/PLAYBOOK.md",
+    "playbooks/client-side/checks.json",
+    "playbooks/target-intel/PLAYBOOK.md",
+    "playbooks/target-intel/checks.json",
+    "playbooks/business-logic/PLAYBOOK.md",
+    "playbooks/business-logic/checks.json",
+    "playbooks/web/PLAYBOOK.md",
+    "playbooks/web/checks.json",
+    "playbooks/recon/PLAYBOOK.md",
+    "playbooks/recon/checks.json",
+    "tools/xss-specialist/.gitignore",
+    "tools/xss-specialist/PRODUCTION_READINESS_CHECKLIST.md",
+    "tools/xss-specialist/README.md",
+    "tools/xss-specialist/REPRODUCIBILITY_MANIFEST.json",
+    "tools/xss-specialist/pyproject.toml",
+    "tools/xss-specialist/uv.lock",
+    "tools/xss-specialist/xss_decision/__init__.py",
+    "tools/xss-specialist/xss_decision/backend.py",
+    "tools/xss-specialist/xss_decision/compare.py",
+    "tools/xss-specialist/xss_decision/data.py",
+    "tools/xss-specialist/xss_decision/dataset.py",
+    "tools/xss-specialist/xss_decision/evaluate.py",
+    "tools/xss-specialist/xss_decision/learned.py",
+    "tools/xss-specialist/xss_decision/promotion.py",
+    "tools/xss-specialist/xss_decision/questions.py",
+    "tools/xss-specialist/xss_decision/schema.py",
+    "tools/xss-specialist/xss_decision/serve.py",
+    "tools/xss-specialist/xss_decision/train.py",
+    "tools/xss-specialist/xss_specialist/__init__.py",
+    "tools/xss-specialist/xss_specialist/cli.py",
+    "tools/xss-specialist/xss_specialist/inference.py",
+    "tools/xss-specialist/xss_specialist/prompt.py",
+    "tools/xss-specialist/xss_specialist/repro.py",
+    "tools/xss-specialist/xss_specialist/schema.py",
+    "tools/xss-specialist/kevgate/__init__.py",
+    "tools/xss-specialist/kevgate/gate.py",
+    "tools/xss-specialist/docs/ARCHITECTURE.md",
+    "tools/xss-specialist/docs/CONTINUAL_LEARNING.md",
+    "tools/xss-specialist/docs/DECISION_MODEL.md",
+    "tools/xss-specialist/docs/DECISION_MODEL_V2.md",
+    "tools/xss-specialist/docs/KNOWN_LIMITATIONS.md",
+    "tools/xss-specialist/docs/LIVE_ASSESSMENT.md",
+    "tools/xss-specialist/docs/PRODUCTION_RUNBOOK.md",
+    "tools/xss-specialist/docs/ROLLBACK.md",
+    "tools/xss-specialist/docs/SECURITY_BOUNDARIES.md",
+    "tools/xss-specialist/docs/THREAT_MODEL.md",
+    "tools/xss-specialist/docs/XSSBENCH.md",
+    "tools/xss-specialist/docs/XSS_KNOWLEDGE_SCHEMA.md",
+    "tools/xss-specialist/docs/model-cards/xss-decision-0.8b-kev-specialist-v2.md",
+    "tools/xss-specialist/docs/assets/banner.png",
+    "tools/xss-specialist/tests/test_decision.py",
+    "tools/xss-specialist/tests/test_decision_v2.py",
+    "tools/xss-specialist/tests/test_live.py",
+    "tools/xss-specialist/tests/test_pipeline.py",
+    "tools/xss-specialist/examples/decision_v2_client.py",
+    "tools/xss-specialist/evaluation/__init__.py",
+    "tools/xss-specialist/evaluation/promotion.py",
+    "tools/xss-specialist/evaluation/report.py",
+    "tools/xss-specialist/evaluation/run.py",
+    "tools/xss-specialist/evaluation/scorer.py",
+    "tools/xss-specialist/benchmarks/__init__.py",
+    "tools/xss-specialist/benchmarks/adversarial.py",
+    "tools/xss-specialist/benchmarks/build.py",
+    "tools/xss-specialist/benchmarks/cases.py",
+    "tools/xss-specialist/benchmarks/nearmiss.py",
+    "tools/xss-specialist/benchmarks/frozen/adversarial.jsonl",
+    "tools/xss-specialist/benchmarks/frozen/dev.jsonl",
+    "tools/xss-specialist/benchmarks/frozen/generalization.jsonl",
+    "tools/xss-specialist/benchmarks/frozen/manifest.json",
+    "tools/xss-specialist/benchmarks/frozen/nearmiss.jsonl",
+    "tools/xss-specialist/benchmarks/frozen/test.jsonl",
+    "tools/xss-specialist/benchmarks/live_v2/spec.json",
+    "tools/xss-specialist/live/__init__.py",
+    "tools/xss-specialist/live/ablation.py",
+    "tools/xss-specialist/live/assess.py",
+    "tools/xss-specialist/live/calibration.py",
+    "tools/xss-specialist/live/coverage.py",
+    "tools/xss-specialist/live/crawler.py",
+    "tools/xss-specialist/live/evaluate.py",
+    "tools/xss-specialist/live/executor.py",
+    "tools/xss-specialist/live/final_eval.py",
+    "tools/xss-specialist/live/findings.py",
+    "tools/xss-specialist/live/livebench.py",
+    "tools/xss-specialist/live/monitoring.py",
+    "tools/xss-specialist/live/performance.py",
+    "tools/xss-specialist/live/pilot.py",
+    "tools/xss-specialist/live/pipeline.py",
+    "tools/xss-specialist/live/probes.py",
+    "tools/xss-specialist/live/release.py",
+    "tools/xss-specialist/live/report.py",
+    "tools/xss-specialist/live/robustness.py",
+    "tools/xss-specialist/live/sanitizer_id.py",
+    "tools/xss-specialist/live/scope.py",
+    "tools/xss-specialist/live/stored.py",
+    "tools/xss-specialist/live/testapp.py",
+    "tools/xss-specialist/live/testapp_v2.py",
+    "tools/xss-specialist/knowledge/__init__.py",
+    "tools/xss-specialist/knowledge/seed_corpus.py",
+    "tools/xss-specialist/training/__init__.py",
+    "tools/xss-specialist/training/teacher.py",
+    "tools/xss-specialist/training/train.py",
+    "tools/xss-specialist/verification/__init__.py",
+    "tools/xss-specialist/verification/adversarial_pipeline.py",
+    "tools/xss-specialist/verification/browser_oracle.py",
+    "tools/xss-specialist/verification/pipeline.py",
+    "tools/xss-specialist/registry/__init__.py",
+    "tools/xss-specialist/registry/registry.json",
+    "tools/xss-specialist/registry/registry.py",
+    "tools/xss-specialist/registry/releases/xss-decision-0.8b-experimental.json",
+    "tools/xss-specialist/registry/releases/xss-decision-0.8b-kev-specialist-v2.json",
+    "tools/xss-specialist/registry/releases/xss-specialist-live-v1.json",
+    "tools/xss-specialist/registry/releases/xss-specialist-live-v2.json",
+    "tools/xss-specialist/data/training/sft.jsonl",
+    "tools/xss-specialist/data/training/sft_manifest.json",
+    "tools/xss-specialist/data/training/sft_v2.jsonl",
+    "tools/xss-specialist/data/training/sft_v3.jsonl",
+    "tools/xss-specialist/data/training/mlx/train.jsonl",
+    "tools/xss-specialist/data/training/mlx/valid.jsonl",
+    "tools/xss-specialist/data/verified/_harness.html",
+    "tools/xss-specialist/data/verified/corpus.jsonl",
+    "tools/xss-specialist/data/decision/xssbench-dev-kev.jsonl",
+    "tools/xss-specialist/consolidation/__init__.py",
+    "tools/xss-specialist/consolidation/cycle.py",
+    "tools/xss-specialist/reports/final/adversarial_testing.md",
+    "tools/xss-specialist/reports/final/continual_learning.md",
+    "tools/xss-specialist/reports/final/executive_summary.md",
+    "tools/xss-specialist/reports/final/false_positive_analysis.md",
+    "tools/xss-specialist/reports/final/kev_analysis.md",
+    "tools/xss-specialist/reports/final/latency.md",
+    "tools/xss-specialist/reports/final/leakage_analysis.md",
+    "tools/xss-specialist/reports/final/methodology.md",
+    "tools/xss-specialist/reports/final/model_comparison.md",
+    "tools/xss-specialist/reports/final/production_readiness.md",
+    "tools/xss-specialist/reports/final/reproducibility.md",
+    "tools/xss-specialist/reports/final/xssbench_results.md",
+    "tools/xss-specialist/reports/live_assessments/FINAL_REPORT.md",
+    "tools/xss-specialist/reports/live_assessments/PORTSWIGGER_RESULTS.md",
+    "tools/xss-specialist/reports/live_assessments/V2_ACCEPTANCE.md",
+    "tools/xss-specialist/reports/live_assessments/V2_FINAL_REPORT.md",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/QUARANTINE.txt",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/browser_evidence.jsonl",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/candidate_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/crawl_graph.json",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/findings.jsonl",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/input_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/js_routes.json",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/probe_log.jsonl",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/report.md",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/request_log.jsonl",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/route_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/scope.json",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/scope_blocked.jsonl",
+    "tools/xss-specialist/reports/live_assessments/local_fullpipe/summary.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/HUMAN_REVIEW_REQUIRED.txt",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/QUARANTINE.txt",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/authorization.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/browser_evidence.jsonl",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/candidate_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/crawl_graph.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/findings.jsonl",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/input_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/js_routes.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/probe_log.jsonl",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/report.md",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/request_log.jsonl",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/route_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/scope.json",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/scope_blocked.jsonl",
+    "tools/xss-specialist/reports/live_assessments/portswigger-reflected-xss-html-001/summary.json",
+    "tools/xss-specialist/reports/live_assessments/ablation/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/coverage/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/performance/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/QUARANTINE.txt",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/browser_evidence.jsonl",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/candidate_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/crawl_graph.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/findings.jsonl",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/input_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/js_routes.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/probe_log.jsonl",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/report.md",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/request_log.jsonl",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/route_inventory.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/scope.json",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/scope_blocked.jsonl",
+    "tools/xss-specialist/reports/live_assessments/should_refuse/summary.json",
+    "tools/xss-specialist/reports/live_assessments/local_eval/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/local_eval/rows.jsonl",
+    "tools/xss-specialist/reports/live_assessments/calibration/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/livebench_v2/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/livebench_v2/rows.jsonl",
+    "tools/xss-specialist/reports/live_assessments/robustness/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/final_v2/metrics.json",
+    "tools/xss-specialist/reports/live_assessments/final_v2/rows_v2.jsonl",
+    "tools/xss-specialist/retrieval/__init__.py",
+    "tools/xss-specialist/retrieval/eval.py",
+    "tools/xss-specialist/retrieval/index.py",
+    "tools/xss-specialist/provenance/kev.json",
+    "workspace/schemas/assessment.schema.json",
+    "workspace/schemas/asset_inventory.schema.json",
+    "workspace/schemas/attack_surface.schema.json",
+    "workspace/schemas/attack_surface_graph.schema.json",
+    "workspace/schemas/capability.schema.json",
+    "workspace/schemas/finding.schema.json",
+    "workspace/schemas/gate.schema.json",
+    "workspace/schemas/handoff.schema.json",
+    "workspace/schemas/leads.schema.json",
+    "workspace/schemas/operations.schema.json",
+    "workspace/schemas/result.schema.json",
+    "workspace/schemas/target_intel.schema.json",
+    "workspace/schemas/task.schema.json",
+    "workspace/schemas/validated.schema.json",
+    "scripts/check.sh",
+    "scripts/knowledge_refs/ (builtin KB seed refs, required by knowledge.py)"
+  ],
+  "dependency_edges": {
+    "agents": {
+      "agents/api.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/auth.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": []
+      },
+      "agents/authz.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/browser-walker.md": {
+        "scripts": [
+          "assess.py",
+          "model_delegation.py"
+        ],
+        "skills": []
+      },
+      "agents/business-logic.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/caveman-communication.md": {
+        "scripts": [
+          "caveman_comm.py",
+          "session_registry.py",
+          "telegram_commands.py",
+          "telegram_listener.py",
+          "telegram_notify.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/client-side.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/manager.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py",
+          "manager_start.py",
+          "session_registry.py",
+          "telegram_commands.py",
+          "telegram_listener.py",
+          "telegram_notify.py"
+        ],
+        "skills": [
+          "caveman",
+          "telegram-notification"
+        ]
+      },
+      "agents/model-delegation.md": {
+        "scripts": [
+          "model_delegation.py"
+        ],
+        "skills": []
+      },
+      "agents/recon.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/reporter.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py",
+          "telegram_notify.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/target-intel.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": []
+      },
+      "agents/task-accountability.md": {
+        "scripts": [],
+        "skills": []
+      },
+      "agents/universal-hunter.md": {
+        "scripts": [
+          "universal_abuse.py"
+        ],
+        "skills": []
+      },
+      "agents/validator-review.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py",
+          "telegram_notify.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      },
+      "agents/web.md": {
+        "scripts": [
+          "assess.py",
+          "caveman_comm.py"
+        ],
+        "skills": [
+          "caveman"
+        ]
+      }
+    },
+    "skills": {
+      "bb-methodology": {
+        "skills": []
+      },
+      "bug-bounty": {
+        "skills": [
+          "bb-methodology",
+          "bug-bounty"
+        ]
+      }
+    },
+    "scripts": {}
+  },
+  "excluded_runtime": [
+    "workspace/tasks|results|findings|evidence|validated|report|capabilities|handoffs",
+    "playbooks/state",
+    "playbooks/coverage.json",
+    "knowledge/library",
+    "knowledge/repos",
+    "~/.config/opencode/state",
+    "__pycache__"
+  ],
+  "notes": "agents/* are the portable project versions; assess.py/task_queue.py are the global superset versions with delegation integration; browser-walker.md comes from global (no project mirror exists but validate_workspace requires it); specs/ holds architecture specs referenced by agent prose (installed to global agents/ by bootstrap but excluded from subagent scan, mirroring production); specs/ holds 4 architecture specs (installed to global agents/ by bootstrap, excluded from subagent scan like production)",
+  "specs": [
+    "specs/caveman-communication.md",
+    "specs/model-delegation.md",
+    "specs/task-accountability.md",
+    "specs/universal-hunter.md"
+  ],
+  "test_adaptations": [
+    "scripts/tests/test_manager_loop.py::test_tokens_never_enter_queues injects a synthetic TELEGRAM_BOT_TOKEN (importlib.reload) instead of relying on a real configured secret; invariant tested identically",
+    "scripts/test_xss_specialist.py mirror-sync block resolves install dir via OPENCODE_HOME and skips when agents are not installed"
+  ],
+  "excluded_scripts": [
+    "scripts/gmail_workflows.py (unreferenced by code/agents; contained personal mailbox PII)",
+    "global_runtime_audit.py (unreferenced by code/agents; docs-only mention)"
+  ],
+  "pii_sanitized": [
+    "scripts/identity_manager.py default identity emails -> @example.com placeholders",
+    "scripts/telegram_notify.py BOT_TOKEN/CHAT_ID -> env vars",
+    "opencode.jsonc.example gmail OAuth -> placeholders"
+  ]
+}

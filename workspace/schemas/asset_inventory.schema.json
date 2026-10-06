@@ -1,0 +1,5 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "AssetInventory", "type": "object",
+ "required": ["assets"], "properties": {"assets": {"type": "array", "items": {"type": "object",
+ "required": ["asset", "asset_type", "source", "discovery_method", "first_seen", "last_seen", "scope_status", "confidence", "related_root", "provenance"],
+ "properties": {"asset": {"type": "string"}, "asset_type": {"type": "string"},
+ "scope_status": {"enum": ["IN_SCOPE", "OUT_OF_SCOPE", "NEEDS_SCOPE_REVIEW"]}}}}}

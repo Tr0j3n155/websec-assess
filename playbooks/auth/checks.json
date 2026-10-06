@@ -1,0 +1,1136 @@
+{
+  "agent": "auth",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "auth",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-01",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Registration",
+      "objectives": [
+        "Abuse registration: mass/spoof accounts, role injection, duplicate activation, auto-login"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "registration"
+      ],
+      "tests": [
+        "Register with role/verified fields injected; replay activation; check rate limits on new accounts"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "A public registration flow exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-02",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Login",
+      "objectives": [
+        "Probe enumeration, spray discipline, operator injection, race, session issuance"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "login",
+        "brute"
+      ],
+      "tests": [
+        "Probe username enumeration and login rate limiting; test NoSQL/operator auth bypass on test accounts"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Username/password login exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Missing/Bypassed Rate Limiting"
+    },
+    {
+      "agent": "auth",
+      "category": "Session Management",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-03",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Logout / session invalidation",
+      "objectives": [
+        "Confirm logout invalidates server-side session + tokens everywhere"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "session"
+      ],
+      "tests": [
+        "Logout then replay the session/token on sensitive endpoints; check invalidation after password change"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "A logout endpoint or session lifecycle exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Session Management Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Account Recovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-04",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Password reset",
+      "objectives": [
+        "Hijack reset tokens: leakage, predictability, no-expiry, host-header poisoning, race"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "reset"
+      ],
+      "tests": [
+        "Probe token entropy/binding/expiry/reuse, Referer leakage, host-header poisoning to test inbox"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Forgot-password flow exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Password Reset Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Account Recovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-05",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Password change",
+      "objectives": [
+        "Detect change without current-password proof or step-up"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "pwd-change"
+      ],
+      "tests": [
+        "Check current-password verification is bound to the session; probe step-up gaps"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "A password-change endpoint exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Password Reset Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Account Recovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-06",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Email change",
+      "objectives": [
+        "Detect takeover via email change without/with broken verification"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "email-change"
+      ],
+      "tests": [
+        "Verify old-email confirmation + re-auth before swap; race the confirmation"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "An email-change flow exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Account Recovery/Email Change Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Account Recovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-07",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Email verification",
+      "objectives": [
+        "Verification-bypass or reuse on test accounts"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "verify"
+      ],
+      "tests": [
+        "Replay verification tokens; try null/empty code; swap the target email mid-flow"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Verification links/tokens are emailed"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Account Recovery/Email Change Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Account Recovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-08",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Account recovery chain",
+      "objectives": [
+        "Detect weak or bypassable recovery to another account"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "recovery"
+      ],
+      "tests": [
+        "Enumerate recovery answers/codes; test SMS/in-app factor downgrade on test accounts"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Recovery via phone/security questions/backup codes exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Account Recovery/Email Change Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "MFA",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-09",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "MFA/2FA enforcement",
+      "objectives": [
+        "Determine whether MFA is required on sensitive endpoints and token flows"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "mfa"
+      ],
+      "tests": [
+        "Access password-change/email-change/API with only a primary session; check step-up deficits"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "MFA exists (TOTP/SMS/push/authenticator)"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "MFA/2FA Bypass"
+    },
+    {
+      "agent": "auth",
+      "category": "MFA",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-10",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "MFA challenge bypass",
+      "objectives": [
+        "Skip, brute, or replay the MFA challenge"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "mfa-bypass"
+      ],
+      "tests": [
+        "Direct-navigate post-MFA URLs; bounded OTP probes; replay accepted codes; race the check"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "A challenge (OTP/app push) is issued after login"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "MFA/2FA Bypass"
+    },
+    {
+      "agent": "auth",
+      "category": "MFA",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-11",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "MFA recovery / backup codes",
+      "objectives": [
+        "Detect downgrade or bypass through the recovery path"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "mfa-recovery"
+      ],
+      "tests": [
+        "Probe backup-code entropy/reuse; test recovery-factor removal without step-up"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "MFA recovery path exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "MFA/2FA Bypass"
+    },
+    {
+      "agent": "auth",
+      "category": "Session Management",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-12",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Session management",
+      "objectives": [
+        "Fixation, low-entropy, missing attributes, or no-regeneration flaws"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "session"
+      ],
+      "tests": [
+        "Check regeneration on login; entropy; Secure/HttpOnly/SameSite/__Host- attributes"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Session cookies or tokens are issued"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Session Management Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Session Management",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-13",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Remember-me devices",
+      "objectives": [
+        "Detect stealable or reusable persistent device tokens"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "remember-me"
+      ],
+      "tests": [
+        "Replay remember-me cookie cross-device/IP on test accounts; inspect binding and revocation"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Remember-me/device registration exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Session Management Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "SSO",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-14",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "OAuth flow",
+      "objectives": [
+        "Abuse redirect_uri, scope, state, and code handling"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "oauth"
+      ],
+      "tests": [
+        "Tamper redirect_uri; drop state; swap codes between clients; scope escalation on test accounts"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "OAuth/OIDC login exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "OAuth/OIDC Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "SSO",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-15",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "OIDC claims/token handling",
+      "objectives": [
+        "Detect forged or confused identity claims"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "oidc"
+      ],
+      "tests": [
+        "Replay tokens across audiences; check email-verified flag; test claim-based decisions"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "OIDC tokens carry claims used for authn"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "OAuth/OIDC Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "SSO",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-16",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "SSO/IdP enforcement",
+      "objectives": [
+        "Check whether non-SSO paths bypass SSO or IdP policy"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "sso"
+      ],
+      "tests": [
+        "Probe legacy/native paths that may skip SSO middleware; check account-linking flows"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "SSO is the primary login"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "SAML/SSO Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "SSO",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-17",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "SAML assertion handling",
+      "objectives": [
+        "Signature stripping/wrapping, comment injection, replay, audience confusion"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "saml"
+      ],
+      "tests": [
+        "Manipulate test-IdP assertions (remove/reposition Signature; NameID comment); confirm parser behavior vs baseline"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "SAML ACS endpoints exist"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "SAML/SSO Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "SSO",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-18",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Account linking",
+      "objectives": [
+        "Detect attacker-victim link confusion or CSRF on link"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "account-linking"
+      ],
+      "tests": [
+        "Attempt linking across test-account contexts; check CSRF on the link endpoint"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Social/SSO accounts can link to local accounts"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "OAuth/OIDC Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-19",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Magic links",
+      "objectives": [
+        "Token leakage, brute-force, replay, or scope confusion in magic links"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "magic-link"
+      ],
+      "tests": [
+        "Replay delivered links; probe token entropy; check link-per-request binding"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Passwordless magic-link login exists"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Password Reset Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-20",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "JWT handling",
+      "objectives": [
+        "Token-forgery or validation gaps (alg none, key confusion, weak secret, kid abuse)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "jwt"
+      ],
+      "tests": [
+        "Decode test tokens; check exp/aud/iss, alg:none, RS256->HS256 confusion; crack weak secrets only when rotation-safe"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "API authenticates with JWT bearer tokens"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "JWT Attacks"
+    },
+    {
+      "agent": "auth",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-21",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Auth state-transition mapping",
+      "objectives": [
+        "Map anon -> pre-auth -> challenged -> authenticated -> stepped-up -> logged-out and test each transition"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "state-machine"
+      ],
+      "tests": [
+        "Replay/skip/reorder each transition; verify server-side state, not just UI gating"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Multi-step auth flows exist"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Session Management Flaw"
+    },
+    {
+      "agent": "auth",
+      "category": "Delivery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-22",
+      "impact_indicators": [
+        "No auth claim without a transition pair"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Auth evidence package",
+      "objectives": [
+        "Every claim carries identities, transitions, and replayable evidence"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Attach identity/state before-after, request IDs, baseline-vs-modified diff; hand escalation halves to authz"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "An authentication claim is made"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "auth",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Burp/Caido request IDs for every probe",
+        "Identity + state-transition pair (before -> after) for session/MFA/OAuth claims",
+        "Redacted auth material (names only, never values)"
+      ],
+      "id": "AUTHN-23",
+      "impact_indicators": [
+        "Auth properties proven without account-impact risk"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Authentication safety: minimal attempts, no spraying",
+      "objectives": [
+        "No credential/password spraying or large-scale brute/OTP/recovery attempts without explicit authorization",
+        "Use controlled test accounts with minimal attempts"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Cap enumeration/OTP probes to single-digit attempts; stop on lockout signals",
+        "Record attempts per flow; require explicit Manager authorization for anything broader"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "curl",
+        "jq",
+        "jwt decode",
+        "two test accounts",
+        "browser (MFA/OAuth/SSO flows)"
+      ],
+      "trigger_conditions": [
+        "Any login/reset/OTP/recovery test"
+      ],
+      "validation": [
+        "Requesting identity and auth state verified per probe",
+        "Authn vs authz failure distinguished in every note",
+        "Second-identity gaps lower confidence instead of inflating severity",
+        "False positives ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

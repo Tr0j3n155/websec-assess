@@ -1,0 +1,1419 @@
+{
+  "agent": "recon",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-01",
+      "impact_indicators": [
+        "Discovery of hosts the app ownership forgot (staging, admin, CI)"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Subdomain enumeration",
+      "objectives": [
+        "Enumerate all live subdomains and wildcard hosts under the in-scope root"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run subfinder/chaos/assetfinder on the root; merge and dedupe",
+        "Resolve the candidates with dnsx and keep only in-scope live hosts"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "An authorized root domain is in scope"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [
+        "Alternate sources: certificate transparency, wayback, brute-force common names"
+      ],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-02",
+      "impact_indicators": [
+        "Dangling CNAME -> potential subdomain takeover",
+        "AXFR reveals internal hosts"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "DNS enumeration and records",
+      "objectives": [
+        "Map A/AAAA/CNAME/NS/MX/TXT records that reveal infrastructure and takeover candidates"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Resolve every CNAME and flag dangling targets",
+        "Check for zone transfer (AXFR) and wildcard DNS"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "An authorized root domain is in scope",
+        "A *.x host is observed"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [
+        "SPF/DKIM/DMARC evaluation for email spoofing surface"
+      ],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-03",
+      "impact_indicators": [
+        "Previously unseen internal/admin hosts"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Certificate transparency scan",
+      "objectives": [
+        "Find subdomains only present in TLS certificates"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Query crt.sh / certspotter for the root",
+        "Map new names back to live hosts"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Root domain is in scope"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [
+        "Transparency across corp/legacy variants of the root"
+      ],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-04",
+      "impact_indicators": [
+        "Complete asset graph the other employees can Activate against"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Asset inventory and ownership",
+      "objectives": [
+        "Produce a consolidated host->tech->service inventory for the playbook"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "httpx fingerprint all live hosts (status, title, tech, TLS)",
+        "Record which hosts map to which app/feature"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Organization-wide scope includes many roots"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-05",
+      "impact_indicators": [
+        "Publicly listable/writable bucket",
+        "Exposed serverless endpoint not on the app map"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Cloud asset discovery",
+      "objectives": [
+        "Find public buckets, exposed CloudFront/S3 origins, cloud APIs, and serverless URLs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Mine JS bundles and dns to enumerate bucket/endpoint names",
+        "Check bucket listing and object ACLs read-only"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Hosts or JS reference cloud providers (AWS/GCP/Azure)"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-06",
+      "impact_indicators": [
+        "Staging host with debug panels or weaker auth"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Staging/internal host discovery",
+      "objectives": [
+        "Find staging/preview/UAT/QA hosts commonly the weakest copy of production"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Brute common prefixes (staging-, preview-, dev., qa., test., uat.)",
+        "Cross-check wayback and CT for env names"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Root domain in scope",
+        "Naming patterns suggest envs"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Asset Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-07",
+      "impact_indicators": [
+        "Deprecated services exposing old vulns"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Forgotten and old hosts",
+      "objectives": [
+        "Surface end-of-life/vacated hosts still resolving"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Historical DNS (securitytrails, wayback) for removed services",
+        "httpx for still-live decommissioned names"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Organization has been public for a while"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "API Surface",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-08",
+      "impact_indicators": [
+        "Internal/deprecated API paths the UI never exposes"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API discovery from JS and SPA",
+      "objectives": [
+        "Recover API endpoints, base URLs, and hidden routes from JS"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run katana/LinkFinder over crawled JS",
+        "Cluster discovered routes by host and auth requirement"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "A web app loads JavaScript bundles"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "API Surface",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-09",
+      "impact_indicators": [
+        "Documented endpoints that are not auth-gated"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "OpenAPI/Swagger discovery",
+      "objectives": [
+        "Find /swagger, /openapi.json, /api-docs and other spec endpoints"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "ffuf common spec paths; grep JS for spec URLs",
+        "Download the spec and enumerate operations for the api agent"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "API hosts are identified"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "API Surface",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-10",
+      "impact_indicators": [
+        "Introspection-enabled endpoint enumerating the full schema"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "GraphQL endpoint discovery",
+      "objectives": [
+        "Locate /graphql or /api/graphql and probe introspection"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "ffuf gql paths; try POST with an introspection query",
+        "Check for `__typename` reflection"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "API host present",
+        "JS references GraphQL"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "API Surface",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-11",
+      "impact_indicators": [
+        "Unauthenticated socket namespace exposing events"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "WebSocket endpoint discovery",
+      "objectives": [
+        "Find ws:// or wss:// endpoints and identify the socket protocol"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Grep JS for WebSocket/new WebSocket and wss URLs",
+        "Enumerate socket.io/SignalR namespaces from bundles"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Real-time features (chat, dashboards, notifications) exist"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "API Surface",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-12",
+      "impact_indicators": [
+        "Hardcoded credential or internal endpoint leaked to the client"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "JavaScript endpoint and secret sweep",
+      "objectives": [
+        "Mine JS for endpoints, API keys, tokens, and internal hostnames"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "SecretFinder/gitleaks over every bundle",
+        "Record any regex-matched secret-like strings as candidates ONLY"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "A web app serves JS"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "API Surface",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-13",
+      "impact_indicators": [
+        "Full source reconstruction exposing internal logic and endpoints"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Source map recovery",
+      "objectives": [
+        "Locate .js.map files to reconstruct original TypeScript/ES6 source"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Request each bundle URL + .map; parse and list recovered routes/classes"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "JS bundles are present"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Fingerprinting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-14",
+      "impact_indicators": [
+        "EOL framework version matching known CVEs"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Fingerprinting and versions",
+      "objectives": [
+        "Identify frameworks (Next.js, Spring, Rails, Laravel, ASP.NET...) and versions for CVE targeting"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "httpx tech detection + header inspection (X-Powered-By, Server, cookie shapes)",
+        "Extract version hints from error pages and asset names"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Live hosts are identified"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Fingerprinting",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-15",
+      "impact_indicators": [
+        "Unauthenticated admin panel reaching the app"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Admin and panel discovery",
+      "objectives": [
+        "Find admin/login/panels (admin, dashboard, phpmyadmin, grafana, jenkins, kibana, actuator...)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "ffuf a panel wordlist against each live host",
+        "Probe default/unauthenticated access"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Hosts expose access panels"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Sensitive File Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-16",
+      "impact_indicators": [
+        "Dumped source/config/credentials package"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Backup and archive files",
+      "objectives": [
+        "Find backup archives, .git/.env residues, and old snapshots"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Check common names (.git/HEAD, .env, .DS_Store, .bak, .tar.gz, download/backup paths)",
+        "ffuf backup wordlist; inspect any directory listing"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Web or API host in scope"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Sensitive File Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-17",
+      "impact_indicators": [
+        "Config disclosing API keys, internal URLs, or third-party service names"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Configuration and metadata files",
+      "objectives": [
+        "Expose config files leaking secrets or service topology"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Probe robots.txt, sitemap.xml, security.txt, build-info, asset-manifest.json, package metadata",
+        "Parse any returned file for endpoints/keys"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Web or API host in scope"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Sensitive File Discovery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-18",
+      "impact_indicators": [
+        "Actuator env/heapdump or debug endpoint readable"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Sensitive endpoint probing",
+      "objectives": [
+        "Probe framework-specific sensitive endpoints (actuator, trace.axd, elmah, _api, debug routes)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "nuclei/ffuf the framework-specific list per detected tech"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Framework fingerprints present"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Infrastructure",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-19",
+      "impact_indicators": [
+        "CNAME to a service that can be re-attached/subscribed"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Dangling DNS detection",
+      "objectives": [
+        "Identify CNAMEs pointing at provisionable/expired services"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Resolve each CNAME target; mark unclaimed provider records (S3, Azure, Fastly, Vercel, Zendesk-like)"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "CNAME records exist to external providers"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Infrastructure",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-20",
+      "impact_indicators": [
+        "Confirmed dangling CNAME -> takeover primitive for a chain"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Subdomain takeover indicators",
+      "objectives": [
+        "Confirm the host is reachable and unclaimed, so takeover can be demonstrated in a sandbox"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Combined with scope rules, document resolution + provider fingerprint + non-404 responses"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "A CNAME points at an unclaimed service"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [
+        "Cookie scope / OAuth redirect_uri impact of the taken host is noted for chaining"
+      ],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Infrastructure",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-21",
+      "impact_indicators": [
+        "Origin reachable directly with different security posture"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "CDN/WAF and origin discovery",
+      "objectives": [
+        "Find the origin IP to bypass WAF/CDN for testing"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Check DNS history, mail records, TLS cert SANs for origin IPs",
+        "Only passive/authorized checks; respect scope"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Hosts sit behind Cloudflare/Fastly/Akamai or similar"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Delivery",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-22",
+      "impact_indicators": [
+        "Every other employee has a concrete surface to Activate"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Recon output handoff",
+      "objectives": [
+        "Produce an attack-surface.json the other playbooks can activate against"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Write structured host/feature/tech/API/socket/enum output",
+        "Report candidates separately from confirmed artifacts"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Recon phase needs to end"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "recon",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Host/subdomain list with resolution records",
+        "httpx status + tech fingerprints per host",
+        "Nuclei/scan output for the covered surface",
+        "Dorking/CT/wayback results used",
+        "screenshots of panels/interesting pages",
+        "tool invocation record"
+      ],
+      "id": "RECON-23",
+      "impact_indicators": [
+        "Surface discovered without request floods"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Controlled passive-first discovery",
+      "objectives": [
+        "Exhaust passive sources before any active probing",
+        "Active probing stays minimal, paced, and read-only"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Prefer CT/wayback/dnsx/httpx silent modes and existing proxy history over fuzzing",
+        "Cap directory/parameter fuzzing to small wordlists and low concurrency; document request volume per phase"
+      ],
+      "tools": [
+        "subfinder",
+        "chaos",
+        "assetfinder",
+        "dnsx",
+        "httpx",
+        "katana",
+        "waybackurls",
+        "gau",
+        "nuclei",
+        "ffuf",
+        "LinkFinder",
+        "SecretFinder",
+        "gitleaks",
+        "massdns",
+        "tls-scan/certspotter",
+        "curl"
+      ],
+      "trigger_conditions": [
+        "Any discovery activity"
+      ],
+      "validation": [
+        "Results are limited to in-scope roots",
+        "Each reported host is confirmed reachable/resolving (no speculative assets)",
+        "Disclosures are verified (e.g. activated panel vs placeholder)",
+        "No active scanning beyond authorized scope"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

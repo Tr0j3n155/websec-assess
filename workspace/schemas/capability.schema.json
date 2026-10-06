@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CapabilitySnapshot",
+  "description": "Security-relevant capability snapshot of an identity before or after a test step. Used to prove real privilege escalation, BOLA/IDOR, OAuth scope escalation, or cross-tenant access by diffing before/after.",
+  "type": "object",
+  "required": ["capability_id", "identity"],
+  "properties": {
+    "capability_id": {"type": "string", "pattern": "^CAP-[0-9]{3}$"},
+    "identity": {"type": "string"},
+    "role": {"type": "string"},
+    "labels": {"type": "array", "items": {"type": "string"}},
+    "permissions": {"type": "array", "items": {"type": "string"}},
+    "resources": {"type": "array", "items": {"type": "string"}},
+    "actions": {"type": "array", "items": {"type": "string"}},
+    "tokens": {"type": "array", "items": {"type": "string"}},
+    "scopes": {"type": "array", "items": {"type": "string"}},
+    "source_task_id": {"type": "string"},
+    "source_finding_id": {"type": "string"},
+    "recorded_at": {"type": ["string", "null"]}
+  }
+}

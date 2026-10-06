@@ -1,0 +1,5 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "LeadLedger", "type": "object",
+ "required": ["leads"], "properties": {"leads": {"type": "array", "items": {"type": "object",
+ "required": ["lead_id", "title", "state", "provenance", "history"],
+ "properties": {"lead_id": {"type": "string", "pattern": "^LEAD-[0-9]{3}$"},
+ "state": {"enum": ["LEAD", "PRIMITIVE_PROVEN", "IMPACT_UNPROVEN", "CANDIDATE", "PREREQUISITE_PROVEN", "DIG", "VALIDATED", "REPORT_READY", "DEAD", "NA", "MERGED"]}}}}}}

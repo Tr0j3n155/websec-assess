@@ -1,0 +1,1392 @@
+{
+  "agent": "web",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "web",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-01",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Reflected XSS",
+      "objectives": [
+        "Find reflected, unencoded attacker input rendered into HTML/JS context"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "xss",
+        "reflected"
+      ],
+      "tests": [
+        "Probe each reflection point with context-breaking payloads (attr, JS string, comment)",
+        "Verify in-browser execution, not just reflection"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Any parameter, header, path, or fragment is reflected in the response"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "CSP/XSS filters present -> test polyglots and mutation XSS"
+      ],
+      "vuln_key": "XSS"
+    },
+    {
+      "agent": "web",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-02",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "DOM XSS",
+      "objectives": [
+        "Find script-controlled sinks (innerHTML, eval, location, document.write) reachable from attacker data"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "xss",
+        "dom"
+      ],
+      "tests": [
+        "Trace each sink via DOM Invader/source-following",
+        "Prove execution in a browser at the tested origin"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Client-side JS reads location/params/storage into DOM sinks"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "postMessage data entering a sink (coordinate with client-side)"
+      ],
+      "vuln_key": "XSS"
+    },
+    {
+      "agent": "web",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-03",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Stored XSS",
+      "objectives": [
+        "Persist attacker payload that executes for a victim/viewer"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "xss",
+        "stored"
+      ],
+      "tests": [
+        "Store the payload in each content channel and render as the consumer role",
+        "Prove execution context (admin viewer => session theft)"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "User-generated content is rendered back (comments, profiles, uploads, messages)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "Markdown/HTML allows -> filter bypass",
+        "SVG/HTML upload -> stored script"
+      ],
+      "vuln_key": "XSS"
+    },
+    {
+      "agent": "web",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-04",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "CSRF on state-changing actions",
+      "objectives": [
+        "Drive a victim's browser into performing a cross-site state change"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "csrf"
+      ],
+      "tests": [
+        "Replay the action without token/origin; capture proxy (cookies auto-sent)",
+        "Verify origin-omission / method-based token bypasses"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "State-changing endpoints rely on cookies without CSRF tokens or strict origin checks"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "SameSite=Lax sibling-subdomain bypass",
+        "JSON CSRF via text/plain",
+        "GET-CSRF on mutations"
+      ],
+      "vuln_key": "CSRF"
+    },
+    {
+      "agent": "web",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-05",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "SQL injection",
+      "objectives": [
+        "Find injectable SQL in params, headers, and raw queries"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "sqli"
+      ],
+      "tests": [
+        "Probe quote/comment/bool math in each data-bearing parameter",
+        "Confirm via union/time/error signals before any sqlmap run"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Backend is relational (Postgres/MySQL/MSSQL/Oracle)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "Second-order (stored input reaches a query later)",
+        "GraphQL resolver SQLi (coordinate with api)"
+      ],
+      "vuln_key": "SQL Injection"
+    },
+    {
+      "agent": "web",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-06",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "NoSQL injection",
+      "objectives": [
+        "Find operator injection ($where, $regex, $gt, $ne) in JSON API fields"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "nosqli"
+      ],
+      "tests": [
+        "Send `{\"key\":{\"$ne\":\"\"}}` and `$where` payloads; observe auth bypass or timing",
+        "Confirm on a controlled test account only"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "MongoDB/Mongoose, CouchDB, or Redis backend suspected"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "NoSQL Injection"
+    },
+    {
+      "agent": "web",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-07",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Command injection / RCE",
+      "objectives": [
+        "Inject OS commands into parameters that reach a shell"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "cmdi",
+        "rce"
+      ],
+      "tests": [
+        "Probe command separators and blind time/OOB markers in candidate params",
+        "Confirm with out-of-band callback before describing impact"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Backend shells out (ping, ffmpeg, zip, img magick, DNS lookups)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Command Injection/RCE"
+    },
+    {
+      "agent": "web",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-08",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "SSTI",
+      "objectives": [
+        "Distinguish template evaluation from literal output and escalate to RCE"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "ssti"
+      ],
+      "tests": [
+        "Send `{{7*7}}`, `${{7*7}}`, `${7*7}` math probes; watch for a synthesized number",
+        "Fingerprint engine then use the engine's class-walker/exec utilities"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Templates render user input (email/PDF/preview builders, error pages, markdown)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "SSTI"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-09",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "SSRF",
+      "objectives": [
+        "Force the server to request attacker-controlled or internal targets"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "ssrf"
+      ],
+      "tests": [
+        "Point the parameter at a Collaborator URL and a same-host internal URL; compare responses",
+        "Probe cloud metadata (169.254.169.254) only within authorized scope",
+        "Try scheme switches (file://, gopher://) and redirect-following"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Any URL/fetch/proxy/preview/import parameter hits the server-side network"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "Blind SSRF via OOB only",
+        "Open redirect chained as SSRF vector"
+      ],
+      "vuln_key": "SSRF"
+    },
+    {
+      "agent": "web",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-10",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "XXE",
+      "objectives": [
+        "Read local files / reach internal services via external entities"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "xxe"
+      ],
+      "tests": [
+        "Send a DOCTYPE with an external entity to a Collaborator DTD; confirm OOB read",
+        "Check parameter-entity / blind-OOB patterns with an authorized OOB host"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "XML is parsed (SOAP, SAML assertions, SVG/DOCX upload, config import)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "XXE"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-11",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Path traversal / file read",
+      "objectives": [
+        "Read files outside the intended web root"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "lfi",
+        "traversal"
+      ],
+      "tests": [
+        "Probe `../` sequences and encoded variants against a known file",
+        "Check for write/delete primitives (rare, high value)"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "File-serving parameters (download, view, language, template id)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "Wrapper abuse: php://filter chains, phar://",
+        "Log/environ poisoning to RCE"
+      ],
+      "vuln_key": "Path Traversal/LFI/RFI"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-12",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Local/remote file inclusion",
+      "objectives": [
+        "Achieve source disclosure or RCE via include"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "rfi",
+        "lfi"
+      ],
+      "tests": [
+        "php://filter chain to read source without uploads",
+        "data:// / expect:// wrappers, RFI if allow_url_include"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "A parameter selects a file or include path server-side"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Path Traversal/LFI/RFI"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-13",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Unrestricted file upload",
+      "objectives": [
+        "Get an attacker-controlled file executed or stored-script content delivered"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "upload",
+        "webshell"
+      ],
+      "tests": [
+        "Upload a benign test file; inspect storage path + render behavior",
+        "Try double-extension, magic-byte, case, .htaccess, SVG/HTML script, DOCX XXE"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Any upload endpoint (avatar, attachment, import, profile)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [
+        "Zip-slip in archive imports",
+        "Polyglot files for MIME confusion"
+      ],
+      "vuln_key": "Unrestricted File Upload"
+    },
+    {
+      "agent": "web",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-14",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Open redirect",
+      "objectives": [
+        "Redirect the user to an attacker-controlled URL with same-user credentials context"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "open-redirect"
+      ],
+      "tests": [
+        "fuzz the redirect param with absolute/`//`/encoded/whitelist-bypass inputs",
+        "Note session cookie + redirect existence for OAuth theft chains"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "A `url`/`next`/`return`/`redirect` parameter returns a Location header"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Open Redirect"
+    },
+    {
+      "agent": "web",
+      "category": "Security Misconfiguration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-15",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "CORS misconfiguration",
+      "objectives": [
+        "Find credential-allowed reflection of attacker origins that enables cross-origin reads"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "cors"
+      ],
+      "tests": [
+        "Send Origin: https://evil.test and Origin: null; check ACAO + ACAC true",
+        "Confirm a real cross-origin read in a browser"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "API responds with Access-Control-Allow-Origin"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "CORS Misconfiguration"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-16",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Host header injection",
+      "objectives": [
+        "Poison links/emails/cache keys or redirect internal routing via the Host header"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "host-header"
+      ],
+      "tests": [
+        "Send modified Host/X-Forwarded-Host; observe generated links",
+        "Test password-reset poisoning on a test account and confirm token delivery to a controlled inbox"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Absolute-URL construction, password-reset emails, or vhost routing depend on Host"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Host Header Injection"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-17",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "HTTP request smuggling",
+      "objectives": [
+        "Detect CL.TE / TE.CL / H2 misframing to poison cache or capture next requests"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "smuggling"
+      ],
+      "tests": [
+        "Timing probe (smuggled 30s-delay GET) via the front-end",
+        "If confirmed, chain to cache poisoning with a test payload"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "A CDN/LB/Balancer fronts a separate origin"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "HTTP Request Smuggling"
+    },
+    {
+      "agent": "web",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-18",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Web cache poisoning / deception",
+      "objectives": [
+        "Inject attacker-controlled content into cached pages served to other users"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "cache"
+      ],
+      "tests": [
+        "Identify unkeyed inputs; poison with a benign marker first",
+        "Test Web Cache Deception path patterns against an authenticated test user"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "CDN cache-key ignores a header the origin uses (X-Forwarded-Host, cookies)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Web Cache Poisoning/Deception"
+    },
+    {
+      "agent": "web",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-19",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Race conditions / TOCTOU",
+      "objectives": [
+        "Win a TOCTOU window for duplicate or out-of-order state effects"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "race"
+      ],
+      "tests": [
+        "HTTP/2 single-packet burst (or turbo-intruder) on the transition with two test accounts",
+        "Compare outcome against sequential behavior"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "A state transition depends on read-then-write (verify, redeem, transfer, signup)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Race Condition/TOCTOU"
+    },
+    {
+      "agent": "web",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-20",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Prototype pollution",
+      "objectives": [
+        "Pollute Object.prototype to reach an RCE/XSS sink"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "proto-pollution"
+      ],
+      "tests": [
+        "Send `__proto__` payload in JSON bodies; observe sink behavior",
+        "If a hit, chain to the client or Node sink in a controlled test"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "JSON merge/assign of user input (lodash merge, Object.assign)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Prototype Pollution"
+    },
+    {
+      "agent": "web",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-21",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Insecure deserialization",
+      "objectives": [
+        "Achieve code execution or property tampering via crafted serialized objects"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "deserialization"
+      ],
+      "tests": [
+        "Evidence-based: find the deserialization point first, then craft gadgets",
+        "Confirm RCE with a benign marker command within authorized boundaries"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "PHP/Java/Python/.NET/Ruby serialize cookies or inputs"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Insecure Deserialization/Log4Shell"
+    },
+    {
+      "agent": "web",
+      "category": "Security Misconfiguration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-22",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Security misconfiguration",
+      "objectives": [
+        "Find debug endpoints, verbose errors, default creds, and insecure headers with real impact"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "misconfig",
+        "debug"
+      ],
+      "tests": [
+        "Probe actuator/heapdump/jolokia, trace.axd/elmah, debug routes per framework",
+        "Judge each by demonstrated data exposure or auth bypass; never submit best-practice noise"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Framework/debug/stack/verbose modes are reachable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "web",
+      "category": "Sensitive Data Exposure",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-23",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Sensitive data exposure",
+      "objectives": [
+        "Find PII, tokens, internal topology, or credentials exposed over authorized access"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "secrets",
+        "pii"
+      ],
+      "tests": [
+        "Diff responses for data beyond the requesting role's needs",
+        "Grep JS/libs for surfaced secrets (validate against the exposed-data rules)"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Responses or static files expose controls internal data"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Hardcoded/Leaked Secret"
+    },
+    {
+      "agent": "web",
+      "category": "Business Logic",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-24",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Business logic in web flows",
+      "objectives": [
+        "Find workflow manipulation, duplicate action, and trust-boundary holes in web flows"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "business-logic"
+      ],
+      "tests": [
+        "Repeat/reorder/replay actions and compare server state; verify step-skip shortcuts",
+        "Hand off deeper state-machine analysis to business-logic"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Web-driven stateful flows (cart, orders, approvals, entitlements) exist"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "web",
+      "category": "Security Misconfiguration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-25",
+      "impact_indicators": [
+        "Internal endpoint answers without the internal trust marker"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Internal API / trust boundary",
+      "objectives": [
+        "Enumerate and test internal-facing endpoints for missing authz"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Crawl JS/discovered routes for /internal, /admin-api, /v2 paths",
+        "Probe each with the lowest-privilege test identity"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Same-origin internal API endpoints exist behind the web app"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "web",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "WEB-26",
+      "impact_indicators": [
+        "Payload volume justified per endpoint"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Targeted injection testing, minimal payloads",
+      "objectives": [
+        "One parameter and one targeted payload set at a time; max ~5 per batch",
+        "Reuse baseline responses; no large automated payload sweeps"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Baseline first, then no more than ~5 payloads per batch_send; stop and analyze before expanding",
+        "Record request count per endpoint in the result"
+      ],
+      "tools": [
+        "Burp/Caido Repeater",
+        "ffuf",
+        "nuclei",
+        "sqlmap (with authorization)",
+        "Collaborator/Interactsh",
+        "curl",
+        "wfuzz",
+        "CAIDA replay"
+      ],
+      "trigger_conditions": [
+        "Any injection test"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

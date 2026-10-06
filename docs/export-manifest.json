@@ -1,0 +1,60 @@
+{
+  "schema": "export-manifest/1",
+  "source_roots": [
+    "~/websec-assess",
+    "~/.config/opencode/agents",
+    "~/.config/opencode/scripts",
+    "~/.config/opencode/skills",
+    "~/.agents/skills/caveman"
+  ],
+  "export_timestamp": "2026-10-05T12:29:23.174954+00:00",
+  "agent_count": 12,
+  "skill_count": 13,
+  "script_count": 51,
+  "test_count": 14,
+  "config_count": 3,
+  "doc_count": 10,
+  "excluded_categories": [
+    "runtime state",
+    "sessions",
+    "credentials",
+    "target data",
+    "generated reports",
+    "caches",
+    "browser profiles",
+    "unreferenced skills/agents/scripts"
+  ],
+  "portability_transformations": [
+    "telegram_notify.py BOT_TOKEN/CHAT_ID -> TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID env",
+    "opencode_session.py fallback bin -> shutil.which + ~/.opencode/bin/opencode",
+    "caveman_comm.py hardcoded tooling prefix -> WEBSEC_TOOLING_ROOTS env",
+    "manager_start.py scripts default -> WEBSEC_ASSESS_SCRIPTS env or script-dir realpath",
+    "opencode.jsonc.example: gmail OAuth secret redacted, machine paths parametrized",
+    "gmail_workflows.py excluded (unreferenced + contains personal emails)",
+    "global_runtime_audit.py excluded (unreferenced)"
+  ],
+  "validation_status": {
+    "check_sh": "PASS",
+    "imports": "PASS",
+    "agent_integrity": "PASS",
+    "suites": {
+      "test_accountability": "32/32",
+      "test_askg": "54/54",
+      "test_universal_abuse": "47/47",
+      "test_methodology": "45 passed",
+      "test_wiring": "13 passed",
+      "test_orchestration_hardening": "OK",
+      "test_caveman_comm": "OK",
+      "test_dynamic_identity": "OK",
+      "test_manager_start": "OK",
+      "test_model_delegation": "OK (30/30)",
+      "test_telegram_control_plane": "OK",
+      "test_telegram_notify": "OK",
+      "test_manager_loop": "OK",
+      "test_xss_specialist": "43/43"
+    },
+    "clean_environment": "PASS (fake HOME; only playwright-browser suite needs pip playwright)",
+    "bootstrap_sandbox": "PASS (symlinks resolve, policy loads)",
+    "production_untouched": "verified (no content loss; reverse diff clean)"
+  }
+}

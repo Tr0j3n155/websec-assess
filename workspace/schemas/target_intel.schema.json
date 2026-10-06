@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TargetIntel",
+  "type": "object",
+  "required": ["assessment_id", "target", "updated_at", "source_task_id", "routes", "endpoints", "flows", "handoffs"],
+  "properties": {
+    "assessment_id": {"type": "string"},
+    "target": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "source_task_id": {"type": "string", "pattern": "^TASK-[0-9]{3}$"},
+    "architecture": {"type": "object"},
+    "tech_stack": {"type": "array", "items": {"type": "string"}},
+    "routes": {"type": "array", "items": {"type": "string"}},
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "url", "source", "classification", "owner_agent"],
+        "properties": {
+          "method": {"type": "string"},
+          "url": {"type": "string"},
+          "params": {"type": "array"},
+          "auth": {"enum": ["observed", "reconstructed", "inferred", "permitted_anon", "authenticated", "admin", "per_org"]},
+          "source": {"type": "string"},
+          "classification": {"type": "string"},
+          "owner_agent": {"type": "string"},
+          "confidence": {"type": "number"}
+        }
+      }
+    },
+    "parameters": {"type": "array"},
+    "objects": {"type": "array"},
+    "roles": {"type": "array"},
+    "permissions": {"type": "array"},
+    "auth_mechanisms": {"type": "array"},
+    "flows": {"type": "array"},
+    "integrations": {"type": "array"},
+    "trust_boundaries": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "new_attack_surface": {"type": "array"},
+    "handoffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["to_agent", "what", "why"],
+        "properties": {
+          "to_agent": {"type": "string"},
+          "what": {"type": "string"},
+          "why": {"type": "string"},
+          "evidence_ref": {"type": "string"},
+          "suggested_objective": {"type": "string"}
+        }
+      }
+    },
+    "needs_deeper_testing": {"type": "array"}
+  }
+}

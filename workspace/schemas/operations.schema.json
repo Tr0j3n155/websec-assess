@@ -1,0 +1,6 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "OperationRegistry", "type": "object",
+ "required": ["operations"], "properties": {"operations": {"type": "array", "items": {"type": "object",
+ "required": ["operation_id", "endpoint", "method", "source", "discovery_agent", "authentication_state", "coverage_state", "provenance"],
+ "properties": {"operation_id": {"type": "string", "pattern": "^OP-[0-9a-f]{12}$"},
+ "coverage_state": {"enum": ["PENDING", "TESTED", "BLOCKED", "EXCLUDED"]},
+ "eligibility": {"enum": ["eligible", "needs_identity", "needs_prerequisite", "excluded"]}}}}}}

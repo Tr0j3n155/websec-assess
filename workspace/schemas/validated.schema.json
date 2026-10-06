@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ValidatedFinding",
+  "type": "object",
+  "required": ["finding_id", "decision", "validated_at"],
+  "properties": {
+    "finding_id": {"type": "string", "pattern": "^FINDING-[0-9]{3}$"},
+    "decision": {"enum": ["CONFIRMED", "REJECTED", "INCONCLUSIVE"]},
+    "reproduction": {
+      "type": "object",
+      "properties": {
+        "baseline": {"type": "string"},
+        "modified": {"type": "string"},
+        "minimized": {"type": "string"}
+      }
+    },
+    "verified_identity": {"type": "string"},
+    "verified_authz_state": {"type": "string"},
+    "verified_resource": {"type": "string"},
+    "evidence_files": {"type": "array", "items": {"type": "string"}},
+    "request_ids_used": {"type": "array", "items": {"type": "string"}},
+    "validator_notes": {"type": "string"},
+    "validated_at": {"type": "string"}
+  }
+}

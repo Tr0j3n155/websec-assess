@@ -1,0 +1,1565 @@
+{
+  "agent": "api",
+  "built_at": "2026-10-02T08:41:06+00:00",
+  "checks": [
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-01",
+      "impact_indicators": [
+        "A route catalogue to activate every other API check against"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API discovery and route mapping",
+      "objectives": [
+        "Map every operation (method + path + params) and its auth requirement"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Pull the OpenAPI/Swagger spec if present; otherwise crawl JS + fuzz paths",
+        "Tag each route as authenticated/guest and note the identity model"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "A JSON/REST host or spec exists"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "api",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-02",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API authentication",
+      "objectives": [
+        "Confirm every sensitive operation actually enforces authentication"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "auth"
+      ],
+      "tests": [
+        "Replay protected operations with no/invalid/expired credentials",
+        "Check credential handling between UI and API (cookie vs header vs body)"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API operates with sessions, tokens, or API keys"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "Authorization",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-03",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API authorization",
+      "objectives": [
+        "Verify function-level and object-level authorization on every mutation"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "authz"
+      ],
+      "tests": [
+        "Cross-account mutations and admin-only function access with two test identities",
+        "Compare capability-before/after for each claim"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API operations return or mutate per-user resources"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "Authorization",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-04",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "BOLA/IDOR on object reads",
+      "objectives": [
+        "Read another tenant/user's objects by swapping the identifier"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "bola",
+        "idor"
+      ],
+      "tests": [
+        "Replay the same read with a second test account's object id",
+        "Document read capability (fields exposed) with before/after"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Routes reference objects by id/uuid/uuid-in-path or body"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "IDOR/BOLA"
+    },
+    {
+      "agent": "api",
+      "category": "Authorization",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-05",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "BFLA on function writes",
+      "objectives": [
+        "Attack horizontal/vertical function-level access: create/update/delete beyond role"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "bfla"
+      ],
+      "tests": [
+        "Call admin endpoints with a low-privilege token",
+        "Try role-switch or impersonation headers"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Admin/privileged functions are documented or guessable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "BFLA"
+    },
+    {
+      "agent": "api",
+      "category": "Authorization",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-06",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "BOPA (property-level) access control",
+      "objectives": [
+        "Modify sensitive fields the role should not touch"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "bopa"
+      ],
+      "tests": [
+        "Include privileged properties (role, isAdmin, verified, ownerId) in a PATCH on a test profile"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Patch/put operations accept partial objects"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Privilege Escalation"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-07",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Mass assignment",
+      "objectives": [
+        "Persist fields the API surface never exposes via parameter injection"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "mass-assignment"
+      ],
+      "tests": [
+        "Add likely model fields (is_admin, role, status, owner) to create/update payloads",
+        "Verify the field actually changed on a test account"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Server binds request fields directly to models (Node/Express, Rails, Laravel...)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Mass Assignment"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-08",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Excessive data exposure",
+      "objectives": [
+        "Find endpoints leaking internal fields (hashes, tokens, PII, roles) to low-privilege identities"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "exposure"
+      ],
+      "tests": [
+        "Compare full response vs UI-required fields; diff roles",
+        "Check list endpoints for cross-user data in embedded objects"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Responses return more than the UI consumes"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "api",
+      "category": "Sensitive Data Exposure",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-09",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Sensitive data exposure",
+      "objectives": [
+        "Confirm sensitive material is not echoed, cached, or logged to the client"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "secrets",
+        "pii"
+      ],
+      "tests": [
+        "Inspect responses for over-serialized secrets; check cache headers on sensitive routes"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API handles PII, payment, or credentials"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Hardcoded/Leaked Secret"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-10",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Rate limiting / brute force",
+      "objectives": [
+        "Determine whether critical endpoints can be brute-forced without a lockout"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "rate-limit"
+      ],
+      "tests": [
+        "Burst N requests from distinct IP/header angles; observe 429/lockout/CAPTCHA/silent throttle",
+        "Distinguish hard lockout from soft IP throttle from CAPTCHA from no control"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Login, OTP, reset, token, or invite endpoints are reachable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Missing/Bypassed Rate Limiting"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-11",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Resource consumption / DoS",
+      "objectives": [
+        "Find unbounded resource usage that a single actor can exhaust"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "dos"
+      ],
+      "tests": [
+        "Verify with small controlled increases (time/response size) on a test tenant",
+        "Avoid real load; report only demonstrated exhaustion risk"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Endpoints accept large bodies, deep filters, or expensive expansions"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Missing/Bypassed Rate Limiting"
+    },
+    {
+      "agent": "api",
+      "category": "Server Security Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-12",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "SSRF via API parameters",
+      "objectives": [
+        "Reach internal/cloud-metadata services through API-supplied URLs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "ssrf"
+      ],
+      "tests": [
+        "Point the parameter at an authorized callback and a loopback/internal URL",
+        "Confirm OOB for blind cases"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "A URL, webhook, import, or fetch parameter exists in the API"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "SSRF"
+    },
+    {
+      "agent": "api",
+      "category": "Server-Side Injection",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-13",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Injection into API inputs",
+      "objectives": [
+        "Find SQLi/NoSQLi/Cmdi/SSTI/XXE where applicable to the backend"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "injection"
+      ],
+      "tests": [
+        "Promote from the web playbook checks against the API-hosted parameter",
+        "Keep scope: only confirmed backend classes"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API accepts string/JSON inputs reaching queries or executors"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "SQL Injection"
+    },
+    {
+      "agent": "api",
+      "category": "Security Misconfiguration",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-14",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API CORS",
+      "objectives": [
+        "Validate credential-bearing cross-origin read exposure"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "cors"
+      ],
+      "tests": [
+        "Reflect attacker/null origins; confirm credentialed read in a browser"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API emits Access-Control-Allow-Origin"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "CORS Misconfiguration"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-15",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "HTTP method confusion",
+      "objectives": [
+        "Find actions reachable via unintended verbs or bypassed middleware (GET/HEAD/OPTIONS)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "methods"
+      ],
+      "tests": [
+        "Replay mutations as GET; try X-HTTP-Method-Override / X-Method-Override",
+        "Check OPTIONS-mapped authz gaps"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API framework routes by method"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-16",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Parameter manipulation",
+      "objectives": [
+        "Manipulate business/identity parameters the server should derive"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "param-manip"
+      ],
+      "tests": [
+        "Change id/ownerId/orgId/currency/qty/amount between requests and observe server-side effect"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Identifiers, quantities, currencies, or flags are client-supplied"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Business Logic Flaw"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-17",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API versioning / v1-v2 drift",
+      "objectives": [
+        "Find deprecated versions missing newer authz controls"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "versioning"
+      ],
+      "tests": [
+        "Compare v1 and v2 authorization on the same endpoint; probe removed-but-routed versions"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Multiple API versions are reachable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-18",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Deprecated endpoints",
+      "objectives": [
+        "Enumerate and test endpoints the product considers retired"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "deprecated"
+      ],
+      "tests": [
+        "Wayback + JS + fuzz old prefixes; test authz like any live route"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Old routes still answer"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-19",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Shadow/system endpoints",
+      "objectives": [
+        "Find undocumented/system endpoints that answer requests"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "shadow"
+      ],
+      "tests": [
+        "Fuzz internal segments (/internal, /system, /worker, /queue, /migrate) with low-priv identity"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Internal or undocumented paths are discoverable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-20",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Debug/verbose endpoints",
+      "objectives": [
+        "Expose debug endpoints leaking internals, then test them for authz"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "debug"
+      ],
+      "tests": [
+        "Probe /debug, /health, /metrics, /status, /info; test any findings for gated vs open"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API attaches debug metadata (traces, stack, config)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-21",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "GraphQL authorization",
+      "objectives": [
+        "Find schema-level and resolver-level authz gaps"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "graphql"
+      ],
+      "tests": [
+        "Enumerate schema; test each resolver's authz with two identities",
+        "Probe aliasing for batching, node()/GID IDOR, and mutation IDOR"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "A /graphql or /api/graphql endpoint exists",
+        "Introspection or schema is recoverable"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "GraphQL Flaw"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-22",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "WebSocket API authorization",
+      "objectives": [
+        "Verify message-level authz and namespace isolation"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "websocket"
+      ],
+      "tests": [
+        "Connect with a low-priv token and request other users' rooms/events",
+        "Probe CSWSH (Origin validation) jointly with client-side"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API exposes ws:// or socket.io/SignalR endpoints"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-23",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "JWT handling",
+      "objectives": [
+        "Find token-forgery or validation gaps (alg none, key confusion, weak secret, kid abuse)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "jwt"
+      ],
+      "tests": [
+        "Decode the token; check exp/aud/iss validation, alg:none acceptance, RS256->HS256 confusion on a test token",
+        "Crack weak secrets only if rotation risk is acceptable within scope"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API authenticates with JWT bearer tokens"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "JWT Attacks"
+    },
+    {
+      "agent": "api",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-24",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "OAuth/OIDC token handling",
+      "objectives": [
+        "Confirm audience/issuer/scope enforcement on API-held tokens"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "oauth"
+      ],
+      "tests": [
+        "Replay a token from another client/audience; check scope-to-capability mapping"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API trusts OAuth/OIDC tokens"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "OAuth/OIDC Flaw"
+    },
+    {
+      "agent": "api",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-25",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API key handling",
+      "objectives": [
+        "Test key rotation, scope, exposure, and reusability"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "api-key"
+      ],
+      "tests": [
+        "Verify a compromised key's scope vs the documented scope; check keys in URLs or logs"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API issues or reads API keys"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Hardcoded/Leaked Secret"
+    },
+    {
+      "agent": "api",
+      "category": "Authentication",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-26",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Server-to-server (S2S) auth",
+      "objectives": [
+        "Confirm S2S callers are positively identified and not looped through public auth"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "s2s"
+      ],
+      "tests": [
+        "Try the same S2S endpoint with a normal user token and no header"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Internal services call the API"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "api",
+      "category": "Authorization",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-27",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Tenant/data isolation",
+      "objectives": [
+        "Prove cross-tenant reads/writes via id, header, or host confusion"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "tenant"
+      ],
+      "tests": [
+        "Cross-tenant object access and tenant-scoped list filtering with two test tenants"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Multi-tenant API (orgs/workspaces/teams)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "Cross-Tenant Access"
+    },
+    {
+      "agent": "api",
+      "category": "API",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-28",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [
+        "KB-0002"
+      ],
+      "methodology_ids": [],
+      "name": "Input validation depth",
+      "objectives": [
+        "Find parser-level flaws (XXE, zip-slip, CSV injection, prototype pollution) in API ingestion"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "validation"
+      ],
+      "tests": [
+        "Fuzz content-type/parser boundaries with safe payloads on test data"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "API accepts rich schema input (files, JSON, XML, CSV)"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": "XXE"
+    },
+    {
+      "agent": "api",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "API-29",
+      "impact_indicators": [
+        "Matrix-driven minimal requests demonstrate the boundary"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Progressive API testing with object discipline",
+      "objectives": [
+        "Test a small representative set; expand only on evidence",
+        "No blind ID iteration; use legitimately observed objects"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Start with no more than ~3 representative objects/endpoints per class; expand only when a weakness signal appears",
+        "Rate-limit probes stay bounded and require explicit go-ahead"
+      ],
+      "tools": [
+        "Caido Repeater",
+        "curl",
+        "jq",
+        "ffuf",
+        "Clairvoyance",
+        "graphql-cop",
+        "inql",
+        "grpcurl",
+        "jwt-cli/jwt.io decode",
+        "Interactsh"
+      ],
+      "trigger_conditions": [
+        "Any API mutation or enumeration"
+      ],
+      "validation": [
+        "Baseline and modified responses differ ONLY by the intended change",
+        "Requesting identity and its role/permission are verified",
+        "Resource ownership is verified for the affected resource",
+        "Reproduction is minimized",
+        "False positives are ruled out using the always-rejected KB"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

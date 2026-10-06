@@ -1,0 +1,95 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "manager",
+  "permission": "allow",
+  "agent": {
+    "manager": {
+      "permission": {
+        "task": "allow",
+        "question": "allow",
+        "bash": {
+          "*": "ask",
+          "bash *": "ask",
+          "git *": "allow",
+          "python3 $OPENCODE_HOME/scripts/telegram_notify.py *": "allow",
+          "python3 $OPENCODE_HOME/scripts/caveman_comm.py *": "allow",
+          "python3 $OPENCODE_HOME/scripts/session_registry.py *": "allow",
+          "python3 $OPENCODE_HOME/scripts/manager_start.py *": "allow",
+          "python3 $OPENCODE_HOME/scripts/telegram_commands.py *": "allow",
+          "python3 $OPENCODE_HOME/scripts/telegram_listener.py ensure": "allow",
+          "python3 $OPENCODE_HOME/scripts/telegram_listener.py status": "allow",
+          "python3 scripts/assess.py *": "allow",
+          "python3 $WEBSEC_REPO/scripts/assess.py *": "allow"
+        },
+        "external_directory": {
+          "*": "ask",
+          "$WEBSEC_REPO/**": "allow"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "puppeteer": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ]
+    },
+    "memory": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "burp": {
+      "type": "local",
+      "command": [
+        "java",
+        "-jar",
+        "$HOME/path/to/mcp-proxy.jar",
+        "--sse-url",
+        "http://127.0.0.1:9876"
+      ],
+      "enabled": true
+    },
+    "bug-bounty-knowledge": {
+      "type": "local",
+      "command": [
+        "node",
+        "$HOME/path/to/rs0n-bug-bounty-mcp-server/dist/index.js"
+      ],
+      "enabled": true
+    },
+    "servers": {
+      "web-browser": {
+        "type": "local",
+        "command": [
+          "uv",
+          "tool",
+          "run",
+          "web-browser-mcp-server"
+        ],
+        "environment": {
+          "REQUEST_TIMEOUT": "30"
+        }
+      }
+    },
+    "gmail": {
+      "type": "remote",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
+      "enabled": true,
+      "oauth": {
+        "clientId": "YOUR_GOOGLE_OAUTH_CLIENT_ID",
+        "clientSecret": "YOUR_GOOGLE_OAUTH_CLIENT_SECRET",
+        "redirectUri": "http://127.0.0.1:19877/mcp/oauth/callback"
+      }
+    }
+  },
+  "plugin": [
+    "opencode-mobile@latest"
+  ]
+}

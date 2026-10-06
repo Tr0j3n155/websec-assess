@@ -1,0 +1,31 @@
+{
+  "copied": [
+    "all other export files verbatim from discovered sources"
+  ],
+  "transformed": [
+    "scripts/assess.py + task_queue.py <- global superset versions (delegation integration)",
+    "agents/*.md <- global content with portable path spellings (model-delegation sections included)",
+    "scripts/telegram_notify.py (secrets->env)",
+    "scripts/opencode_session.py (fallback bin portable)",
+    "scripts/caveman_comm.py (tooling-root guard env-driven)",
+    "scripts/manager_start.py (scripts default = script-dir realpath)",
+    "scripts/xss_specialist.py (vendored-commit fallback provenance)",
+    "scripts/identity_manager.py (PII emails -> placeholders)",
+    "scripts/tests/test_manager_loop.py (synthetic token for redaction invariant)",
+    "scripts/test_xss_specialist.py (OPENCODE_HOME-aware mirror check + path norm)"
+  ],
+  "excluded": [
+    "obsolete agents: autopilot, chain-builder, credential-hunter, mobile-server, recon-agent, recon-ranker, report-writer, token-auditor, validator.md, web3-auditor (unreferenced)",
+    "skills: all except 13 referenced (incl. caveman); bb-local-toolkit/hunt-*/argus/etc. unreferenced",
+    "scripts/gmail_workflows.py, global_runtime_audit.py (unreferenced)",
+    "workspace/* except schemas/ (target data/state)",
+    "playbooks/state, coverage.json (runtime)",
+    "knowledge/library, knowledge/repos (kb-seed generated)",
+    "state/, __pycache__, node_modules, .git dirs"
+  ],
+  "unresolved": [
+    "playwright pip package + browsers required for test_xss_specialist browser assertions (env prerequisite, documented)",
+    "MCP servers (burp/puppeteer/gmail/etc.) require user-side install + credentials (documented in README + opencode.jsonc.example)",
+    "node/npx/java runtimes for MCP servers (env prerequisite)"
+  ]
+}

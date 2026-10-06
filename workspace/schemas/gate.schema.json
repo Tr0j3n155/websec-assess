@@ -1,0 +1,4 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "P09GateRecord", "type": "object",
+ "required": ["finding_id", "verdict", "checks"],
+ "properties": {"finding_id": {"type": "string"}, "verdict": {"enum": ["PASS", "REJECTED", "NEEDS-EVIDENCE"]},
+ "checks": {"type": "object", "minProperties": 13, "maxProperties": 13}}}

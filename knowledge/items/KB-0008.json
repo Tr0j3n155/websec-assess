@@ -1,0 +1,28 @@
+{
+  "agents": [
+    "reporter",
+    "validator-review",
+    "manager"
+  ],
+  "body_excerpt": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | | Stored XSS | admin review surface | admin session hijack \u2192 ATO | | Reflected/DOM XSS | session mechanism, CSRF token source | ATO | | SSRF DNS callback | cloud metadata (169.254.169.254 / IMDS / Azure IMDS; GCP metadata) | IAM credential theft | | SSRF (any) | gopher/http to redis or internal admin | RCE arbitrary request | | Open redirect | OAuth redirect_uri handler | authorization-code theft \u2192 ",
+  "body_path": "knowledge/library/builtin/chain-table.md",
+  "body_section": "",
+  "category": "Web/API Security",
+  "content_type": "reference",
+  "created_at": "2026-10-05T12:35:02+00:00",
+  "item_id": "KB-0008",
+  "references": [],
+  "source": "builtin",
+  "source_path": "scripts/knowledge_refs/chain-table.md",
+  "subcategory": "Attack chains",
+  "summary": "# Conditional chain table (A-to-B escalation map)  Normalized from the system Chain-Builder agent and the Assessment Manager's correlation guidance. Use for attack-chain correlation: when a finding matches a chain head (A), look for the linked component (B) on the same target.  ## Chain table  | Finding A | Look for B | Combined impact | |---|---|---| | IDOR/BOLA (read) | IDOR on PUT/DELETE on the same resource | Write primitive \u2192 high | | BOLA cross-tenant | cross-tenant mutation endpoint | tenant takeover | | Privilege escalation | sibling admin endpoints in same controller | full admin | |",
+  "tags": [
+    "attack-chain",
+    "chaining",
+    "correlation",
+    "escalation"
+  ],
+  "technologies": [],
+  "title": "Conditional chain table (A-to-B escalation map)",
+  "vulnerability": ""
+}

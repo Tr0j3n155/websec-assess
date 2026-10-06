@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AttackSurface",
+  "type": "object",
+  "required": ["assessment_id", "target", "scope", "hosts", "endpoints", "api", "auth", "authorization", "features", "js_assets", "attack_surfaces", "source"],
+  "properties": {
+    "assessment_id": {"type": "string"},
+    "target": {"type": "string"},
+    "scope": {"type": "array", "items": {"type": "string"}},
+    "hosts": {"type": "array", "items": {"type": "string"}},
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "url"],
+        "properties": {
+          "method": {"type": "string"},
+          "url": {"type": "string"},
+          "params": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "location": {"type": "string"}, "type": {"type": "string"}}}},
+          "auth": {"enum": ["permitted_anon", "authenticated", "admin", "per_org"]},
+          "request_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "properties": {
+        "routes": {"type": "array", "items": {"type": "string"}},
+        "graphql": {"type": "array", "items": {"type": "string"}},
+        "websockets": {"type": "array", "items": {"type": "string"}},
+        "schemas": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "login": {"type": "array", "items": {"type": "string"}},
+        "sso": {"type": "array", "items": {"type": "string"}},
+        "session_cookies": {"type": "array", "items": {"type": "string"}},
+        "scheme": {"type": "string"}
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "properties": {
+        "roles": {"type": "array", "items": {"type": "string"}},
+        "tenant_markers": {"type": "array", "items": {"type": "string"}},
+        "admin_paths": {"type": "array", "items": {"type": "string"}},
+        "user_paths": {"type": "array", "items": {"type": "string"}},
+        "org_paths": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "features": {"type": "object"},
+    "js_assets": {"type": "array", "items": {"type": "string"}},
+    "attack_surfaces": {"type": "array", "items": {"type": "string"}},
+    "source": {
+      "type": "object",
+      "properties": {
+        "caido_available": {"type": "boolean"},
+        "traffic_records": {"type": "integer"},
+        "notes": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

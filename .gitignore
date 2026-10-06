@@ -1,0 +1,59 @@
+# runtime state / sessions
+workspace/tasks/
+workspace/results/
+workspace/findings/
+workspace/evidence/
+workspace/validated/
+workspace/report/
+workspace/capabilities/
+workspace/handoffs/
+workspace/*-state.json
+workspace/gmail-state.json
+*.session
+token.json
+.manager_session_id
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# secrets / private config
+.env
+.env.*
+.private/
+*token*.json
+*secret*
+*credential*
+!scripts/credential-attack-concept.md
+!docs/*SECRET*.md
+
+# browser profiles / sessions
+browser-profiles/
+*.default/
+playwright-profile/
+
+# logs / temp / caches
+*.log
+tmp/
+temp/
+.cache/
+
+# generated engagement data / target-specific data
+targets-export/
+coverage.json
+playbooks/state/
+playbooks/coverage.json
+knowledge/repos/
+knowledge/library/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# vendored tool VCS + heavy local-only artifacts
+tools/*/.git/
+tools/*/node_modules/

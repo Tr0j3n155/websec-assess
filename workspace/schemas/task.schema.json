@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Task",
+  "type": "object",
+  "required": [
+    "task_id",
+    "agent",
+    "objective",
+    "priority",
+    "dependencies",
+    "status"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-[0-9]{3}$"
+    },
+    "agent": {
+      "enum": [
+        "recon",
+        "target-intel",
+        "web",
+        "api",
+        "auth",
+        "authz",
+        "business-logic",
+        "client-side",
+        "validator-review",
+        "reporter"
+      ]
+    },
+    "objective": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[0-9]{3}$"
+      }
+    },
+    "input_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "created",
+        "assigned",
+        "queued",
+        "awaiting_dependency",
+        "running",
+        "in_progress",
+        "blocked",
+        "needs_replan",
+        "needs_handoff",
+        "ready_for_audit",
+        "complete",
+        "completed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parent_task_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^TASK-[0-9]{3}$"
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "version": {"type": "integer"},
+        "scope": {"type": "array", "items": {"type": "string"}},
+        "required_phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "status"],
+            "properties": {
+              "name": {"type": "string"},
+              "status": {"enum": ["pending", "in_progress", "complete", "skipped", "blocked"]},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "required_checks": {"type": "array", "items": {"type": "string"}},
+        "check_records": {"type": "object"},
+        "evidence_required": {"type": "boolean"},
+        "expected_outputs": {"type": "array", "items": {"type": "string"}},
+        "allowed_handoffs": {"type": "array", "items": {"type": "string"}},
+        "completion_criteria": {"type": "string"},
+        "snapshots": {"type": "array"}
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "kind", "ref", "status"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "kind": {"type": "string"},
+          "ref": {"type": "string"},
+          "status": {
+            "enum": [
+              "pending",
+              "in_progress",
+              "tested_negative",
+              "confirmed",
+              "potential",
+              "needs_validation",
+              "blocked",
+              "not_applicable",
+              "duplicate",
+              "out_of_scope",
+              "handed_off"
+            ]
+          },
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "finding": {"type": "string"},
+          "reason": {"type": "string"},
+          "handoff": {"type": "string"},
+          "discovered_by": {"type": "string"},
+          "discovered_during_task": {"type": "string"},
+          "source": {"type": "string"},
+          "timestamp": {"type": "string"},
+          "parent_item": {"type": "string"}
+        }
+      }
+    },
+    "handoffs_out": {"type": "array", "items": {"type": "string"}},
+    "handoffs_in": {"type": "array", "items": {"type": "string"}}
+  }
+}

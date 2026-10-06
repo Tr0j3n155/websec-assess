@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Attack Surface Knowledge Graph",
+  "description": "Persistent security model: nodes (typed entities with provenance) + typed relationships with confidence, lifecycle state, and per-edge security coverage. See scripts/askg.py (authoritative implementation).",
+  "type": "object",
+  "required": ["version", "nodes", "edges"],
+  "properties": {
+    "version": {"type": "integer"},
+    "updated_at": {"type": "string"},
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["id", "type", "key"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"type": "string"},
+          "key": {"type": "string"},
+          "properties": {"type": "object"},
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {
+                "agent": {"type": "string"},
+                "task": {"type": "string"},
+                "timestamp": {"type": "string"},
+                "source": {"type": "string"},
+                "evidence_ref": {"type": "string"},
+                "confidence": {"type": "number"},
+                "status": {"type": "string"}
+              }
+            }
+          },
+          "status": {"type": "string"},
+          "liveness": {"type": "string"},
+          "first_seen": {"type": "string"},
+          "updated_at": {"type": "string"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["src", "rel", "dst"],
+        "properties": {
+          "src": {"type": "string"},
+          "rel": {"type": "string"},
+          "dst": {"type": "string"},
+          "status": {"type": "string"},
+          "custom_rel": {"type": "boolean"},
+          "confidence": {"type": "number"},
+          "evidence_required": {"type": "boolean"},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "coverage": {"type": "string"},
+          "liveness": {"type": "string"},
+          "provenance": {"type": "array"},
+          "created_at": {"type": "string"},
+          "updated_at": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,758 @@
+{
+  "agent": "validator-review",
+  "built_at": "2026-10-02T08:41:07+00:00",
+  "checks": [
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-01",
+      "impact_indicators": [
+        "Confirmed only if the delta reproduces exactly"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Reproducibility",
+      "objectives": [
+        "Reproduce baseline vs modified behavior independently"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Replay the exact requests (request IDs) from the finding; compare baseline vs modified"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "A suspected finding needs a decision"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-02",
+      "impact_indicators": [
+        "Prerequisites that fail invalidate the finding"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Preconditions",
+      "objectives": [
+        "Verify every claimed prerequisite genuinely holds"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Re-run the path as the described identity/state; check intermediate states exist"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "The finding implies privileges or chained states"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-03",
+      "impact_indicators": [
+        "Identity mismatches downgrade or reject"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Authentication context",
+      "objectives": [
+        "Verify which identity performed the action and that identity really exists"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Check the requesting identity and session match the finding's account"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Identity is part of the claim"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-04",
+      "impact_indicators": [
+        "Capability delta must match the claim"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Authorization state",
+      "objectives": [
+        "Verify the caller's role/permission and the resource owner"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Compare capability records (before/after) against the claimed delta"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Authorization is part of the claim"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-05",
+      "impact_indicators": [
+        "No 'could potentially' language survives"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Impact semantics",
+      "objectives": [
+        "Translate demonstrated behavior into real impact, nothing theoretical"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Ask: what does the attacker gain, on what data, with what persistence?"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Impact is asserted"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-06",
+      "impact_indicators": [
+        "Missing/opaque evidence blocks confirmation"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Evidence sufficiency",
+      "objectives": [
+        "Every evidence claim maps to a real artifact"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Open each evidence file; confirm request IDs, redaction, and PII hygiene"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Evidence files are attached"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-07",
+      "impact_indicators": [
+        "Unrealistic assumptions downgrade"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Exploitability",
+      "objectives": [
+        "Determine attacker-reachability without unrealistic assumptions"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Replay the minimal exploit path; confirm no privileged-only step unsupported"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "The class requires a working exploit path"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-08",
+      "impact_indicators": [
+        "Out-of-scope assets reject immediately"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Scope boundary",
+      "objectives": [
+        "Confirm the affected asset is within authorized scope"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Compare affected host/endpoint against assessment.json scope"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "The affected host/asset is claimed in scope"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-09",
+      "impact_indicators": [
+        "Always-rejected classes are killed or chained"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "False-positive gate",
+      "objectives": [
+        "Exclude always-rejected classes unless a strong chain exists"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Cross-check the always-rejected KB reference and the conditional chain table"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "The class appears in the always-rejected list"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-10",
+      "impact_indicators": [
+        "Duplicates are merged, not double-reported"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Duplicate detection",
+      "objectives": [
+        "Identify duplicates before reporting"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run correlation; compare root cause + endpoint across findings"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Multiple findings share endpoint/root cause"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-11",
+      "impact_indicators": [
+        "Bypassable controls = confirmed; absent = mismatch"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Control comparison",
+      "objectives": [
+        "Separate a control that works from one that is bypassable"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify the claimed control (rate limit, token, MFA) actually blocks the modified path"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "The claim relies on a control difference"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-12",
+      "impact_indicators": [
+        "Minimization reduces N/A risk"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Minimized reproduction",
+      "objectives": [
+        "Ship the smallest reproduction that proves the claim"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Trim requests and payloads to the minimal set still reproducing"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Every confirmation is recorded"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-13",
+      "impact_indicators": [
+        "Coincidental differences reject"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Baseline integrity",
+      "objectives": [
+        "Ensure responses differ ONLY by the intended change"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Diff both responses field-by-field; exclude environmental noise"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Baseline vs modified comparison is made"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Validation",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-14",
+      "impact_indicators": [
+        "Decisions are auditable in workspace/validated"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Decision record",
+      "objectives": [
+        "Emit CONFIRMED/REJECTED/INCONCLUSIVE with a concrete rationale"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Write the validation record; transition the finding; retire the check"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "A final decision is due"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "validator-review",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Finding record + validation record path",
+        "Reproduction record (baseline vs modified)",
+        "Identity/permission/resource verification notes",
+        "Minimized repro",
+        "Killed-FP reasoning (always-rejected KB cross-check)"
+      ],
+      "id": "VAL-15",
+      "impact_indicators": [
+        "Decisions reached with the fewest requests"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Targeted re-validation, no re-hunting",
+      "objectives": [
+        "Replay only the minimal reproduction set; never re-run the hunter's full sweep",
+        "Reuse recorded evidence responses where still valid"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Confirm the minimal repro (baseline + modified, a handful of requests at most); reject volume-as-proof",
+        "Flag hunter findings whose evidence implies mass traffic for Manager review"
+      ],
+      "tools": [
+        "Caido proxy history",
+        "Burp",
+        "curl",
+        "jq",
+        "workspace/validated",
+        "always-rejected KB"
+      ],
+      "trigger_conditions": [
+        "Every validation task"
+      ],
+      "validation": [
+        "Reproduced as stated or rejected with a concrete reason",
+        "Identity, authz state, and resource ownership checked against the finding",
+        "Baseline-vs-modified delta shows only the intended change",
+        "Critical vs non-critical to the reported impact is explicit",
+        "No fabricated evidence"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

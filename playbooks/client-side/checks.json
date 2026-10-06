@@ -1,0 +1,1545 @@
+{
+  "agent": "client-side",
+  "built_at": "2026-10-02T08:41:07+00:00",
+  "checks": [
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Baseline request + response (status, headers, body fingerprint)",
+        "Modified request showing the delta",
+        "Caido request IDs for every probe",
+        "Redacted auth material (names only, never values) among affected identities"
+      ],
+      "id": "CS-01",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Reflected XSS delivery",
+      "objectives": [
+        "Confirm browser execution and delivery context"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "xss"
+      ],
+      "tests": [
+        "Replay web playbook XSS leads in a real browser; capture console-labeled proof"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Server reflects input into HTML/JS"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "XSS"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-02",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Stored XSS playback",
+      "objectives": [
+        "Validate stored payload executes for a victim viewer"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "xss",
+        "stored"
+      ],
+      "tests": [
+        "Load the stored payload as the victim role; prove execution context"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "User content is re-rendered"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "XSS"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-03",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "DOM XSS",
+      "objectives": [
+        "Prove a data-to-sink path executes scripts at the tested origin"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "dom-xss"
+      ],
+      "tests": [
+        "Follow each source (location, params, storage, postMessage) into sinks with DOM Invader"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "JS handles attacker-controllable data into sinks"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "XSS"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-04",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "postMessage handlers",
+      "objectives": [
+        "Find missing origin checks allowing cross-origin data injection"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "postmessage"
+      ],
+      "tests": [
+        "Inspect each handler for event.origin validation; craft a cross-origin message if missing"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "window.addEventListener('message', ...) exists"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "PostMessage Flaw"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-05",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Origin validation gaps",
+      "objectives": [
+        "Subdomain-regex/Self/wildcard bypasses in origin checks"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "origin"
+      ],
+      "tests": [
+        "Test regex anchors, prefix matching, and null-origin acceptance"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Origin checks exist (message, CORS, redirect)"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "PostMessage Flaw"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-06",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Web/Local/Session storage handling",
+      "objectives": [
+        "Determine access + XSS-exposure of stored tokens"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "storage"
+      ],
+      "tests": [
+        "Scope each stored secret to its write/read origin; note XSS-exfiltration reach"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Auth tokens or PII live in storage"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-07",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "LocalStorage token exposure",
+      "objectives": [
+        "Assess attacker-accessible persistence"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "storage"
+      ],
+      "tests": [
+        "Confirm the token lands in storage and survives reload; note Cookie-vs-storage security delta"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Tokens stored in localStorage/sessionStorage"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-08",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "IndexedDB exposure",
+      "objectives": [
+        "See if XSS or cache-lacquer can read app data"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "indexeddb"
+      ],
+      "tests": [
+        "Enumerate IndexedDB stores and their reach from script"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Client-side databases hold app data"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-09",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Client-side secrets",
+      "objectives": [
+        "Find in-client secrets with real server impact"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "secrets"
+      ],
+      "tests": [
+        "Grep bundles for key patterns; validate the key against the real API (prioritized, test data only)"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "JS bundles or storage contain keys"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Hardcoded/Leaked Secret"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-10",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "JWT handling in client",
+      "objectives": [
+        "Token exposure, storage, and timing gaps client-side"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "jwt"
+      ],
+      "tests": [
+        "Trace token lifecycle (acquisition, storage, refresh, revocation hooks)"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "JWTs are handled by client code"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "JWT Attacks"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-11",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "API key exposure in client",
+      "objectives": [
+        "Keys in bundles/payloads usable beyond intended client scope"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "api-key"
+      ],
+      "tests": [
+        "Extract and test scoped usage of embedded keys"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Client calls third-party APIs with embedded keys"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Hardcoded/Leaked Secret"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-12",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Source map exposure",
+      "objectives": [
+        "Reconstruct source to find hidden logic/endpoints"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "sourcemap"
+      ],
+      "tests": [
+        "Fetch+parse source maps; extract routes and business logic"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        ".js.map files exist"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-13",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Client-side authorization",
+      "objectives": [
+        "Find UI-only enforcement (menu hiding, disabled buttons)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "client-authz"
+      ],
+      "tests": [
+        "Execute hidden-but-live actions from the JS app directly"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "UI restricts actions by client state"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Broken Access Control"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-14",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Open redirect",
+      "objectives": [
+        "Client-side redirect with OAuth/SSO chain value"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "open-redirect"
+      ],
+      "tests": [
+        "Fuzz redirected-value sources; confirm OAuth callback exposure"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "JS performs window.location from user input"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Open Redirect"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-15",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "OAuth callback handling",
+      "objectives": [
+        "Callback/state handling defects (token in URL, missing state, open redirect)"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "oauth-callback"
+      ],
+      "tests": [
+        "Inspect callback for code/state handling and open-redirect from code"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "An OAuth callback page exists"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "OAuth/OIDC Flaw"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-16",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Token handling in URLs",
+      "objectives": [
+        "Leakage via Referer, history, logs"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "token-leak"
+      ],
+      "tests": [
+        "Record Referer sent to third-party resources when a tokenized URL loads"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Tokens or codes appear in client URLs"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-17",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Prototype pollution (browser)",
+      "objectives": [
+        "Pollute objects to bypass filters or gain XSS"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "proto-pollution"
+      ],
+      "tests": [
+        "Inject __proto__ keys via URL/hash/JSON; observe sink behavior"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Apps merge untrusted JSON (lodash.merge, Object.assign)"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Prototype Pollution"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-18",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "DOM clobbering",
+      "objectives": [
+        "Clobber globals/forms used by scripts"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "dom-clobber"
+      ],
+      "tests": [
+        "Inject id/name attributes that shadow expected JS references"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "HTML injection or unsanitized attributes precede JS globals"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "DOM Clobbering"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-19",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Clickjacking / UI redress",
+      "objectives": [
+        "Assess frameability for a clickjacking chain"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "clickjacking"
+      ],
+      "tests": [
+        "Check frame headers + a frame attempt; align with always-rejected guidance when no chain"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Sensitive actions lack frame protections (X-Frame-Options/CSP frame-ancestors)"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Clickjacking/UI Redress"
+    },
+    {
+      "agent": "client-side",
+      "category": "Client-side Attacks",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-20",
+      "impact_indicators": [],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Third-party library risk",
+      "objectives": [
+        "Versions with client-side CVEs reachable in this app"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [
+        "deps"
+      ],
+      "tests": [
+        "Compare detected library versions against known CVEs with a reachable sink"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Known JS libraries/dependencies load from CDN or are bundled"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": "Sensitive Data Exposure / Misconfiguration"
+    },
+    {
+      "agent": "client-side",
+      "category": "Controlled Execution",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "CS-21",
+      "impact_indicators": [
+        "Client claims proven with minimal browser traffic"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Passive client-side analysis first",
+      "objectives": [
+        "Static bundle/DOM analysis before driving the browser",
+        "Browser runs stay few and read-only where possible"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Extract sinks/listeners/storage usage statically; confirm with at most ~3 targeted browser runs",
+        "No automated crawling storms from the browser"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Any client-side test"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-01",
+      "impact_indicators": [
+        "No specialist runs against an unverified installation"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "XSS capability installed and callable",
+      "objectives": [
+        "Specialist registration reports installed with pinned commit and working browser"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Run xss-capability; verify installed=true, commit_pinned=true, playwright browser launches; record blocked with reason if unavailable"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "XSS task delegated"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-02",
+      "impact_indicators": [
+        "Reproducible runs; no unpinned moving HEAD"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "XSS capability registered and versioned",
+      "objectives": [
+        "Every run records repo, pinned/runtime commit, wrapper version, browser version"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Confirm run_meta.json in evidence carries versions; flag commit drift to the Manager"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "XSS task delegated"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-03",
+      "impact_indicators": [
+        "Zero unjustified specialist invocations"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "XSS agent applies the decision gate",
+      "objectives": [
+        "Q1-Q10 decision gate all YES; invocation justified in the result notes"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Record gate answers per invocation; refuse to run when any answer is NO"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Before any xss-run invocation"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-04",
+      "impact_indicators": [
+        "Inventory-driven candidates, not crawl-driven"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Target inventory consumed before probing",
+      "objectives": [
+        "xss-seed builds items from target-intel + attack-surface; no tool crawling"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify items carry target-intel/attack-surface provenance; never invoke the repo crawler or run_assessment"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "XSS task with target-intel output available"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-05",
+      "impact_indicators": [
+        "Bounded requests per candidate; no mass scanning via the tool"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Controlled execution enforced on specialist runs",
+      "objectives": [
+        "Explicit scope, per-call request budget, timeout, rate limit; single candidate per call"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Pass --allowed-host/--max-requests/--timeout-ms explicitly; keep max_requests within task budget; record request counts"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Every xss-run invocation"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-06",
+      "impact_indicators": [
+        "100 items with 1 confirmed and 99 remaining stays incomplete"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Exhaustive accounting enforced over XSS items",
+      "objectives": [
+        "Every xss-input item reaches terminal disposition; a finding never ends the task"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Check task-items counters remaining==0; continue, replan, or hand off the remainder after any finding"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Every XSS task review"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-07",
+      "impact_indicators": [
+        "No LIKELY-without-execution promoted to candidate"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Browser/evidence boundary enforced",
+      "objectives": [
+        "Model-style predictions stay potential; only browser-observed execution becomes a validation candidate"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Map tool states via the wrapper normalization; require exec evidence for needs_validation drafts"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Every specialist candidate"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-08",
+      "impact_indicators": [
+        "Zero tool-CONFIRMED treated as framework-confirmed"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Validator handoff enforced for XSS candidates",
+      "objectives": [
+        "Candidates reach validator-review as discovered with full evidence; validator reproduces independently"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Confirm finding file + evidence dir + reproduction steps handed off; tool label never presented as confirmation"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Every specialist candidate with a finding draft"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-09",
+      "impact_indicators": [
+        "Zero failures converted to negatives"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Tool failures cannot become negative results",
+      "objectives": [
+        "Failures disposition as blocked with reason; never tested_negative; never silent"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Verify blocked items carry reasons; distinguish blocked from out_of_scope from tested_negative"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Any tool_error/timeout/browser_unavailable/blocked outcome"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-10",
+      "impact_indicators": [
+        "No silent scope expansion; completions invalidate correctly"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Dynamic discoveries become accountable items",
+      "objectives": [
+        "Discoveries enter inventory via task-add-items or formal handoff; stale completion reopens"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Add items with provenance; confirm audit reconciles against latest inventory"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "New endpoints/params/sinks/sources/flows found during XSS testing"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    },
+    {
+      "agent": "client-side",
+      "category": "XSS Specialist",
+      "checklist_sources": [],
+      "content_source": "core",
+      "evidence": [
+        "Relevant JS snippet or DOM snapshot",
+        "Browser console proof (labeled console.log)",
+        "Serialized origin/storage values (values of synthetic test data only)",
+        "Caido requests that load the vulnerable script"
+      ],
+      "id": "XS-11",
+      "impact_indicators": [
+        "Auth-state coverage without credential exposure"
+      ],
+      "is_core": true,
+      "kb_items": [],
+      "methodology_ids": [],
+      "name": "Authenticated XSS runs use approved sessions only",
+      "objectives": [
+        "Explicitly authorized session material only; credentials redacted in all evidence"
+      ],
+      "references": [],
+      "scenario_ids": [],
+      "tags": [],
+      "tests": [
+        "Pass --cookies/--headers explicitly per authorized context (anonymous/authenticated/role); verify redaction in evidence; never spray or brute-force"
+      ],
+      "tools": [
+        "Browser DevTools",
+        "DOM Invader",
+        "Caido proxy",
+        "Burp",
+        "node -e payloads",
+        "jq"
+      ],
+      "trigger_conditions": [
+        "Authenticated XSS testing"
+      ],
+      "validation": [
+        "Behavior reproduced in a real browser at the tested origin",
+        "The origin that can exploit it is attacker-controllable",
+        "Impact is user-level (token theft chain proven) not theoretical",
+        "Always-rejected classes excluded"
+      ],
+      "variations": [],
+      "vuln_key": ""
+    }
+  ]
+}

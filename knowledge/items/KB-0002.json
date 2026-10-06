@@ -1,0 +1,28 @@
+{
+  "agents": [
+    "reporter",
+    "validator-review",
+    "manager"
+  ],
+  "body_excerpt": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV injection without code execution - CORS wildcard without credentialed exfiltration PoC - Logout CSRF - Self-XSS - Open redirect alone - OAuth client_secret in mobile app - SSRF DNS-only (no data / no internal access) - Host header injection alone - Rate limit on non-critical forms - Session not invalidated on logout - Concurrent sessions - Internal IP in error message - Missing cookie flags alone  ## Co",
+  "body_path": "knowledge/library/builtin/always-rejected.md",
+  "body_section": "",
+  "category": "Web/API Security",
+  "content_type": "false_positive",
+  "created_at": "2026-09-14T04:56:30+00:00",
+  "item_id": "KB-0002",
+  "references": [],
+  "source": "builtin",
+  "source_path": "scripts/knowledge_refs/always-rejected.md",
+  "subcategory": "Triage",
+  "summary": "# Always-rejected / never-submit bug classes  Normalized from the system Validator agent (validators' decision framework). Items on this list are NOT standalone findings. Some become valid when chained with a deeper primitive \u2014 the chain must be built and proven before reporting.  ## Never-submit list (instant kill if no chain)  - Missing headers (CSP/HSTS/X-Frame-Options) - Missing SPF/DKIM/DMARC (unless delivered-to-inbox spoof proof) - GraphQL introspection alone - Banner/version disclosure without a working CVE exploit - Clickjacking without a sensitive-action PoC - Tabnabbing - CSV inject",
+  "tags": [
+    "triage",
+    "false-positive",
+    "never-submit",
+    "validation"
+  ],
+  "technologies": [],
+  "title": "Always-rejected / never-submit bug classes",
+  "vulnerability": ""
+}
